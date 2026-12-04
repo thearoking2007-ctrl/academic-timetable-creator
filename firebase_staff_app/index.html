@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <link rel="manifest" href="manifest.json">
+    <title>Staff Portal — Team Arrow</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-soft: #111827;
+            --accent: #38bdf8;
+            --accent-green: #4ade80;
+            --accent-yellow: #facc15;
+            --accent-red: #f87171;
+            --text: #f8fafc;
+            --text-soft: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ── LOGIN ────────────────────────────── */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .login-card h1 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .login-card label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            margin-bottom: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .login-card input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-login:active {
+            transform: scale(0.97);
+        }
+
+        #login-error {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        /* ── MAIN APP ───────────────────────────── */
+        #main-app {
+            display: none;
+        }
+
+        .top-bar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-bar .name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .top-bar .date-str {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .top-bar .clock {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            background: rgba(74, 222, 128, 0.1);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-soft);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-action {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-soft);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-action:hover {
+            background: var(--bg-soft);
+            color: var(--text);
+        }
+
+        .content {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ── NOW / NEXT WIDGET ──────────────────── */
+        .now-next-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .period-card {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .period-card.now {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 1), rgba(56, 189, 248, 0.05));
+        }
+
+        .period-card .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .period-card.now .label {
+            color: var(--accent);
+        }
+
+        .period-card.next .label {
+            color: var(--accent);
+        }
+
+        .period-card .subject {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .period-card .meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .period-card .time-str {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            color: var(--text-muted);
+        }
+
+        .period-card .countdown {
+            margin-top: 8px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+
+        /* ── SCHEDULE LIST ──────────────────────── */
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .period-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            transition: border-color 0.3s;
+        }
+
+        .period-row.current {
+            border-color: var(--accent-green);
+            background: linear-gradient(90deg, rgba(74, 222, 128, 0.05), var(--bg-card));
+        }
+
+        .period-row .pnum {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            min-width: 24px;
+            font-weight: 700;
+        }
+
+        .period-row .ptime {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            min-width: 90px;
+        }
+
+        .period-row .psubject {
+            font-size: 0.9rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .period-row .pclass {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .period-row .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .period-row.current .dot {
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .period-row.break-row {
+            opacity: 0.5;
+        }
+
+        .period-row.done .psubject {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        /* ── NOTIFICATION BANNER ────────────────── */
+        #notif-banner {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            color: var(--accent);
+        }
+
+        #notif-banner.hidden {
+            display: none;
+        }
+
+        .no-schedule {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .period-row.current .dot {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── LOGIN ─────────────────────────────────── -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>👤 Staff Login</h1>
+            <p>Team Arrow Timetable — Standalone Portal</p>
+            <label>Username</label>
+            <input id="staff-username" type="text" placeholder="e.g. kavi" autocapitalize="none" />
+            <label>Password</label>
+            <input id="staff-password" type="password" placeholder="••••••••" />
+            <button class="btn-login" id="btn-login-submit">Sign In</button>
+            <div id="login-error">Invalid credentials. Try again.</div>
+        </div>
+    </div>
+
+    <!-- ── MAIN APP ───────────────────────────────── -->
+    <div id="main-app">
+        <div class="top-bar">
+            <div>
+                <div class="name" id="staff-greeting">Loading...</div>
+                <div class="date-str" id="today-str"></div>
+            </div>
+            <div class="clock" id="live-clock">--:--</div>
+            <div class="top-bar-actions">
+                <button class="btn-action" id="btn-toggle-notif">
+                    🔕 Alert OFF
+                </button>
+                <button class="btn-logout" id="btn-logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content" id="staff-dashboard">
+            <div id="notif-banner" class="hidden">
+                🔔 Tap to allow browser notification permissions
+            </div>
+
+            <div class="now-next-row">
+                <div class="period-card now" id="now-card">
+                    <div class="label">▶ Now</div>
+                    <div class="subject" id="now-subject">—</div>
+                    <div class="meta" id="now-class">No class</div>
+                    <div class="time-str" id="now-time"></div>
+                </div>
+                <div class="period-card next" id="next-card">
+                    <div class="label">⏭ Next</div>
+                    <div class="subject" id="next-subject">—</div>
+                    <div class="meta" id="next-class"></div>
+                    <div class="time-str" id="next-time"></div>
+                    <div class="countdown" id="next-countdown" style="display:none;"></div>
+                </div>
+            </div>
+
+            <div class="section-title">📅 Today's Schedule</div>
+            <div class="schedule-list" id="schedule-list">
+                <div class="no-schedule"><span class="emoji">🔄</span>Loading schedule...</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FIREBASE INTEGRATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getDatabase, ref, onValue, get } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAO41K5spLrvTxR_rPiRX_kK3wqleYl2IQ",
+            authDomain: "team-arrow-staff-portal.firebaseapp.com",
+            projectId: "team-arrow-staff-portal",
+            storageBucket: "team-arrow-staff-portal.firebasestorage.app",
+            messagingSenderId: "449221696057",
+            appId: "1:449221696057:web:b34cb478e6949c2a9e4be8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // ─── STATE ──────────────────────────────────────────────────────────
+        let myStaffId = null;
+        let myName = "";
+        let username = "";
+        let periodTimes = [];
+        let notifTimers = [];
+        let clockInterval = null;
+
+        // ─── DAY NAME NORMALIZER ─────────────────────────────────────────────
+        // Converts both full names ("Monday") and short names ("Mon") to 3-letter
+        // lowercase so that timetable day entries always match today correctly.
+        const DAY_ALIASES = {
+            sunday: 'sun', monday: 'mon', tuesday: 'tue', wednesday: 'wed',
+            thursday: 'thu', friday: 'fri', saturday: 'sat',
+            sun: 'sun', mon: 'mon', tue: 'tue', wed: 'wed',
+            thu: 'thu', fri: 'fri', sat: 'sat'
+        };
+        function normalizeDay(d) {
+            return DAY_ALIASES[(d || '').toLowerCase()] || (d || '').toLowerCase().slice(0, 3);
+        }
+
+        // Caching references
+        let fullState = {};
+        let mySchedule = []; // array of block assignments
+
+        // ─── DOM ELEMENTS ────────────────────────────────────────────────────
+        const loginBtn = document.getElementById('btn-login-submit');
+        const loginErr = document.getElementById('login-error');
+        const logoutBtn = document.getElementById('btn-logout');
+        const notifBtn = document.getElementById('btn-toggle-notif');
+        const notifBanner = document.getElementById('notif-banner');
+
+        // ─── LOGIN & SESSION ─────────────────────────────────────────────────
+        loginBtn.addEventListener('click', async () => {
+            const u = document.getElementById('staff-username').value.trim();
+            const p = document.getElementById('staff-password').value;
+            loginErr.style.display = 'none';
+
+            if (!u || !p) {
+                showError('Enter username and password');
+                return;
+            }
+
+            try {
+                loginBtn.textContent = 'Authenticating...';
+                // Fetch users from Firebase
+                const usersRef = ref(db, 'users/' + u);
+                const snapshot = await get(usersRef);
+
+                if (snapshot.exists()) {
+                    const userData = snapshot.val();
+                    if (userData.password === p) {
+                        // Success!
+                        myStaffId = userData.staffId;
+                        username = u;
+                        localStorage.setItem('staff_session_u', u);
+                        localStorage.setItem('staff_session_id', myStaffId);
+
+                        await loadPortal();
+                    } else {
+                        showError('Invalid credentials.');
+                    }
+                } else {
+                    showError('User not found.');
+                }
+            } catch (e) {
+                console.error(e);
+                showError('Network error reading database. Try again.');
+            } finally {
+                loginBtn.textContent = 'Sign In';
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('staff_session_u');
+            localStorage.removeItem('staff_session_id');
+            localStorage.removeItem('staff_firebase_cache');
+            location.reload();
+        });
+
+        function showError(msg) {
+            loginErr.textContent = msg;
+            loginErr.style.display = 'block';
+        }
+
+        // ─── REALTIME SYNC ────────────────────────────────────────────────
+        async function loadPortal() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+
+            checkNotifPermission();
+            startClock();
+
+            // Look for cache first so we can show it offline immediately
+            const cache = localStorage.getItem('staff_firebase_cache');
+            if (cache) {
+                try {
+                    const parsed = JSON.parse(cache);
+                    applyDataUpdate(parsed, true);
+                } catch (e) { }
+            }
+
+            // Sync with Firebase Root
+            const rootRef = ref(db, '/');
+            onValue(rootRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    // Update cache
+                    localStorage.setItem('staff_firebase_cache', JSON.stringify(data));
+                    applyDataUpdate(data, false);
+                }
+            }, (error) => {
+                console.error("Firebase sync failed, retaining cache map.", error);
+            });
+        }
+
+        function applyDataUpdate(dbData, isOffline) {
+            if (!dbData || !dbData.state) return;
+
+            fullState = dbData;
+
+            // Find staff name
+            const staffList = dbData.state.staff || [];
+            const staffMe = staffList.find(s => s.id === myStaffId);
+            myName = staffMe ? staffMe.name : username;
+
+            let greetingStr = `👤 ${myName}`;
+            if (isOffline) greetingStr += " (Offline)";
+            document.getElementById('staff-greeting').textContent = greetingStr;
+
+            // Extract schedule for THIS staff member
+            mySchedule = dbData.staffSchedule ? (dbData.staffSchedule[myStaffId] || []) : [];
+
+            buildPeriodTimes(dbData.state.periodSchedule, dbData.state.periodsPerDay);
+
+            // Trigger visual update immediately
+            updateScheduleDisplay(new Date());
+        }
+
+        // ─── PERIOD TIME BUILDER ─────────────────────────────────────────────
+        function buildPeriodTimes(schedule, periodsPerDay) {
+            periodTimes = [];
+            if (!schedule || !schedule.startTime) {
+                // Default: 8:30am, 50 min periods, no breaks
+                let cur = 8 * 60 + 30;
+                for (let i = 1; i <= (periodsPerDay || 6); i++) {
+                    periodTimes.push({ period: i, label: `P${i}`, startMin: cur, endMin: cur + 50, isBreak: false });
+                    cur += 50;
+                }
+                return;
+            }
+
+            const [h, m] = schedule.startTime.split(':').map(Number);
+            let cur = h * 60 + m;
+            const duration = schedule.periodDuration || 50;
+            const breaks = schedule.breaks || [];
+
+            let pNum = 1;
+            for (let i = 1; i <= (periodsPerDay || 6); i++) {
+                periodTimes.push({ period: pNum, label: `P${pNum}`, startMin: cur, endMin: cur + duration, isBreak: false });
+                cur += duration;
+                pNum++;
+
+                // Check if a break follows this period
+                const brk = breaks.find(b => b.afterPeriod === i);
+                if (brk) {
+                    periodTimes.push({ period: null, label: brk.label || 'Break', startMin: cur, endMin: cur + brk.duration, isBreak: true });
+                    cur += brk.duration;
+                }
+            }
+        }
+
+        function fmtTime(totalMin) {
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            const hh = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+            return `${hh}:${String(m).padStart(2, '0')} ${ampm}`;
+        }
+
+        // ─── CLOCK + LIVE UPDATE ─────────────────────────────────────────────
+        function startClock() {
+            if (clockInterval) clearInterval(clockInterval);
+            function tick() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('live-clock').textContent = timeStr;
+
+                const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                document.getElementById('today-str').textContent =
+                    `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+                if (periodTimes.length > 0) {
+                    updateScheduleDisplay(now);
+                }
+            }
+            tick();
+            clockInterval = setInterval(tick, 1000);
+        }
+
+        // ─── SCHEDULE DISPLAY ────────────────────────────────────────────────
+        function updateScheduleDisplay(now) {
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayName = dayNames[now.getDay()];
+            const todayCode = normalizeDay(todayName); // 3-letter code e.g. 'mon'
+            const curMin = now.getHours() * 60 + now.getMinutes();
+
+            const todayMap = {}; // period -> {subject, classLabel}
+
+            mySchedule
+                .filter(e => e.day && normalizeDay(e.day) === todayCode)
+                .forEach(e => {
+                    todayMap[e.period] = {
+                        subject: e.subjectName || 'Class',
+                        classLabel: e.groupKey || ''
+                    };
+                });
+
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = '';
+
+            let nowEntry = null, nextEntry = null;
+
+            for (const slot of periodTimes) {
+                const row = document.createElement('div');
+                const isCurrent = !slot.isBreak && curMin >= slot.startMin && curMin < slot.endMin;
+                const isDone = curMin >= slot.endMin;
+                const isFuture = curMin < slot.startMin;
+
+                if (slot.isBreak) {
+                    row.className = 'period-row break-row';
+                    row.innerHTML = `
+        <div class="dot"></div>
+        <div class="pnum">—</div>
+        <div class="ptime">${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}</div>
+        <div class="psubject" style="opacity:0.5; font-size:0.8rem;">☕ ${slot.label}</div>`;
+                } else {
+                    const assign = todayMap[slot.period];
+                    row.className = 'period-row' + (isCurrent ? ' current' : '') + (isDone ? ' done' : '');
+                    row.innerHTML = `
+        <div class="dot"></div>
+        <div class="pnum">${slot.label}</div>
+        <div class="ptime">${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}</div>
+        <div class="psubject">${assign ? assign.subject : '<span class="free-chip" style="color:var(--text-muted); font-size:0.8rem;">Free</span>'}</div>
+        ${assign ? `<div class="pclass">${assign.classLabel}</div>` : ''}`;
+
+                    if (isCurrent && assign) nowEntry = { ...slot, ...assign };
+                    if (!nowEntry && !nextEntry && isFuture && assign) nextEntry = { ...slot, ...assign };
+                }
+                list.appendChild(row);
+            }
+
+            if (periodTimes.length === 0) {
+                list.innerHTML = '<div class="no-schedule"><span class="emoji">📭</span>No period times configured yet.</div>';
+            }
+
+            // Update NOW card
+            if (nowEntry) {
+                document.getElementById('now-subject').textContent = nowEntry.subject || '—';
+                document.getElementById('now-class').textContent = nowEntry.classLabel || '';
+                document.getElementById('now-time').textContent = `${fmtTime(nowEntry.startMin)} – ${fmtTime(nowEntry.endMin)}`;
+            } else {
+                document.getElementById('now-subject').textContent = '—';
+                document.getElementById('now-class').textContent = 'No class now';
+                document.getElementById('now-time').textContent = '';
+            }
+
+            // Update NEXT card
+            if (nextEntry) {
+                document.getElementById('next-subject').textContent = nextEntry.subject || '—';
+                document.getElementById('next-class').textContent = nextEntry.classLabel || '';
+                document.getElementById('next-time').textContent = `${fmtTime(nextEntry.startMin)} – ${fmtTime(nextEntry.endMin)}`;
+                const minsLeft = nextEntry.startMin - curMin;
+                const cd = document.getElementById('next-countdown');
+                cd.style.display = 'inline-block';
+                cd.textContent = minsLeft <= 60 ? `In ${minsLeft} min` : `In ${Math.floor(minsLeft / 60)}h ${minsLeft % 60}m`;
+            } else {
+                document.getElementById('next-subject').textContent = '—';
+                document.getElementById('next-class').textContent = 'No more classes today';
+                document.getElementById('next-time').textContent = '';
+                document.getElementById('next-countdown').style.display = 'none';
+            }
+
+            scheduleNotifications(todayMap, curMin);
+        }
+
+        // ─── NOTIFICATIONS ─────────────────────────────────────────────────
+        let allowNotifs = false;
+        notifBanner.addEventListener('click', () => {
+            allowNotifs = true;
+            requestNotifPermission();
+        });
+        notifBtn.addEventListener('click', () => {
+            allowNotifs = !allowNotifs;
+            if (allowNotifs) {
+                notifBtn.innerHTML = '🔔 Alert ON';
+                notifBtn.classList.add('active');
+                requestNotifPermission();
+            } else {
+                notifBtn.innerHTML = '🔕 Alert OFF';
+                notifBtn.classList.remove('active');
+            }
+        });
+
+        function checkNotifPermission() {
+            if (!('Notification' in window)) return;
+            if (Notification.permission === 'default') {
+                notifBanner.classList.remove('hidden');
+            }
+        }
+
+        function requestNotifPermission() {
+            Notification.requestPermission().then(p => {
+                if (p === 'granted') {
+                    notifBanner.classList.add('hidden');
+                }
+            });
+        }
+
+        let scheduledNotifs = new Set();
+        function scheduleNotifications(todayMap, curMin) {
+            if (!allowNotifs || !('Notification' in window) || Notification.permission !== 'granted') return;
+
+            for (const slot of periodTimes) {
+                if (slot.isBreak) continue;
+                const assign = todayMap[slot.period];
+                if (!assign) continue;
+
+                const warnMin = slot.startMin - 5; // 5 min before
+                const key = `notif-${slot.period}-${slot.startMin}`;
+                if (scheduledNotifs.has(key)) continue;
+                if (curMin >= slot.startMin) continue;
+
+                const msUntilWarn = (warnMin - curMin) * 60 * 1000;
+                if (msUntilWarn < 0) continue;
+
+                scheduledNotifs.add(key);
+                setTimeout(() => {
+                    new Notification(`⏰ Class in 5 min — ${assign.subject}`, {
+                        body: `${assign.classLabel} | ${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}`,
+                        icon: '/favicon.ico',
+                        tag: key
+                    });
+                }, msUntilWarn);
+            }
+        }
+
+        // ─── STARTUP ─────────────────────────────────────────────────────────
+        const sessU = localStorage.getItem('staff_session_u');
+        const sessId = localStorage.getItem('staff_session_id');
+        if (sessU && sessId) {
+            username = sessU;
+            myStaffId = sessId;
+            loadPortal();
+        }
+
+        // Register Service Worker for PWA
+        window.addEventListener('load', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Firebase SW registered'))
+                    .catch(e => console.error('SW sync missing', e));
+            }
+        });
+    </script>
+</body>
+
+</html>

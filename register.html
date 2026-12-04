@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Academic Timetable Creator - Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <style>
+        :root,
+        [data-theme="color"] {
+            --bg: #0a0f1e;
+            --bg-soft: #111827;
+            --bg-softer: #050810;
+            --accent: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #ec4899;
+            --accent-cyan: #22d3ee;
+            --accent-green: #10b981;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --text: #f1f5f9;
+            --text-soft: #cbd5e1;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --gradient-1: radial-gradient(ellipse at 10% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 55%);
+            --gradient-2: radial-gradient(ellipse at 90% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 55%);
+            --bg-active: #6366f1;
+            --text-active: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000000;
+            --bg-soft: #000000;
+            --bg-softer: #000000;
+            --accent: #ffffff;
+            --accent-soft: rgba(255, 255, 255, 0.15);
+            --border-subtle: #ffffff;
+            --text: #ffffff;
+            --text-soft: #eeeeee;
+            --text-muted: #cccccc;
+            --danger: #ffffff;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: none;
+            --gradient-1: none;
+            --gradient-2: none;
+            --bg-active: #ffffff;
+            --text-active: #000000;
+        }
+
+        [data-theme="dark"] .btn,
+        [data-theme="dark"] .btn-primary,
+        [data-theme="dark"] .btn-ghost,
+        [data-theme="dark"] .btn-danger,
+        [data-theme="dark"] .nav-btn,
+        [data-theme="dark"] .glass-panel,
+        [data-theme="dark"] .panel {
+            background: #111827 !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: none !important;
+            -webkit-text-fill-color: #f8fafc !important;
+        }
+
+        [data-theme="dark"] .btn:active,
+        [data-theme="dark"] .btn-primary:active,
+        [data-theme="dark"] .nav-btn.active,
+        [data-theme="dark"] .nav-btn:active {
+            background: var(--bg-active) !important;
+            color: var(--text-active) !important;
+            border: 1px solid var(--border-subtle) !important;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --bg-soft: #ffffff;
+            --bg-softer: #ffffff;
+            --accent: #000000;
+            --accent-soft: rgba(0, 0, 0, 0.1);
+            --border-subtle: #000000;
+            --text: #000000;
+            --text-soft: #111111;
+            --text-muted: #333333;
+            --danger: #000000;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: none;
+            --gradient-1: none;
+            --gradient-2: none;
+            --bg-active: #000000;
+            --text-active: #ffffff;
+        }
+
+        [data-theme="light"] .btn,
+        [data-theme="light"] .btn-primary,
+        [data-theme="light"] .btn-ghost,
+        [data-theme="light"] .btn-danger,
+        [data-theme="light"] .nav-btn,
+        [data-theme="light"] .glass-panel,
+        [data-theme="light"] .panel {
+            background: #ffffff !important;
+            color: #1e1b4b !important;
+            border: 1px solid rgba(99, 102, 241, 0.45) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+            -webkit-text-fill-color: #1e1b4b !important;
+        }
+
+        [data-theme="light"] .btn:active,
+        [data-theme="light"] .btn-primary:active,
+        [data-theme="light"] .nav-btn.active,
+        [data-theme="light"] .nav-btn:active {
+            background: var(--bg-active) !important;
+            color: var(--text-active) !important;
+            border: 1px solid var(--border-subtle) !important;
+        }
+
+        [data-theme="light"] body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+            color: var(--text);
+        }
+
+        [data-theme="light"] .panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: rgba(99, 102, 241, 0.15);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="light"] .panel::before {
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.08), transparent 60%);
+        }
+
+        [data-theme="light"] input,
+        [data-theme="light"] select,
+        [data-theme="light"] textarea {
+            background: rgba(255, 255, 255, 0.8) !important;
+            border: 1px solid rgba(99, 102, 241, 0.5) !important;
+            color: #1e1b4b !important;
+        }
+
+        [data-theme="light"] input:focus,
+        [data-theme="light"] select:focus,
+        [data-theme="light"] textarea:focus {
+            background: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        [data-theme="light"] .small-list,
+        [data-theme="light"] .table-wrapper,
+        [data-theme="light"] .stat-card,
+        [data-theme="light"] .section {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.45) !important;
+            color: var(--text-soft);
+        }
+
+        [data-theme="dark"] .small-list,
+        [data-theme="dark"] .table-wrapper,
+        [data-theme="dark"] .stat-card,
+        [data-theme="dark"] .section {
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        }
+
+        [data-theme="light"] .badge-pill {
+            background: rgba(99, 102, 241, 0.15);
+            color: #4f46e5;
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] .tag-chip {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: #4f46e5;
+        }
+
+        [data-theme="light"] .small-list div:nth-child(odd) {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        [data-theme="light"] .small-list div:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        [data-theme="light"] td {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(99, 102, 241, 0.12);
+        }
+
+        [data-theme="light"] th {
+            background: rgba(240, 244, 255, 0.95);
+            color: #3730a3;
+            border-color: rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme="light"] .staff-schedule-list,
+        [data-theme="light"] .staff-schedule-item {
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme="light"] .staff-schedule-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] .btn {
+            background: rgba(255, 255, 255, 0.8);
+            color: #3730a3;
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] .btn:hover {
+            background: #ffffff;
+            color: #312e81;
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        [data-theme="light"] .nav-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(99, 102, 241, 0.2);
+            color: #4f46e5;
+        }
+
+        [data-theme="light"] .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #312e81;
+        }
+
+        [data-theme="light"] .nav-btn.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+            -webkit-text-fill-color: white;
+        }
+
+        [data-theme="light"] .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        [data-theme="light"] .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        [data-theme="light"] .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        [data-theme="light"] .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.15);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            background-image: var(--gradient-1), var(--gradient-2);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            padding: 16px;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 8px;
+        }
+
+        label {
+            font-size: 0.76rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-soft);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            font-size: 0.9rem;
+            color: var(--text);
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn {
+            padding: 10px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            border: 1px solid transparent;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-soft);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            text-decoration: none;
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="panel glass-panel"
+        style="width: 100%; max-width: 400px; text-align: center; padding: 40px 30px; position: relative;">
+        <h2 style="margin-bottom: 8px;">Create New School</h2>
+        <p class="hint" style="margin-bottom: 24px;">Sign up as a root admin for your academic institution</p>
+        <button id="btn-theme-register" type="button" class="btn btn-ghost" onclick="toggleTheme()"
+                    style="padding: 0 5px; font-size: 1.1rem; border: none; background: transparent; z-index: 10; min-width: 35px; line-height: 1;"
+                    title="Switch Appearance">🌈</button>
+        <form id="register-form" autocomplete="off">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px;">
+                <label for="reg-username" style="margin-bottom: 0;">Username (Admin Name)</label>
+                
+            </div>
+            <div style="margin-bottom: 12px; text-align: left;">
+                <input type="text" id="reg-username" required>
+            </div>
+            <div style="margin-bottom: 12px; text-align: left;">
+                <label for="reg-email">Email Address</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="email" id="reg-email" required style="flex: 1;">
+                    <button type="button" id="btn-send-otp" class="btn btn-ghost" onclick="sendOtp()"
+                        style="flex-shrink: 0; padding: 6px 10px; font-size: 0.78rem; white-space: nowrap; width: auto;">Get OTP</button>
+                </div>
+            </div>
+            <div id="otp-section" style="margin-bottom: 12px; text-align: left; display: none;">
+                <label for="reg-otp">✉️ OTP <span id="otp-status" style="font-size: 0.7rem; color: #34d399;"></span></label>
+                <input type="text" id="reg-otp" placeholder="6-digit code" maxlength="6" style="letter-spacing: 4px; font-size: 1.1rem; text-align: center;">
+            </div>
+            <div style="margin-bottom: 12px; text-align: left;">
+                <label for="reg-password">Password <span style="font-size: 0.7rem;">(Min 6 chars, 1
+                        Capital)</span></label>
+                <input type="password" id="reg-password" required>
+            </div>
+            <div style="margin-bottom: 20px; text-align: left;">
+                <label for="reg-confirm">Confirm Password</label>
+                <input type="password" id="reg-confirm" required>
+            </div>
+
+            <div style="margin-bottom: 16px; text-align: left; display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="show-passwords" style="width: auto; margin: 0; cursor: pointer;" onclick="
+                    document.getElementById('reg-password').type = this.checked ? 'text' : 'password';
+                    document.getElementById('reg-confirm').type = this.checked ? 'text' : 'password';
+                ">
+                <label for="show-passwords" style="margin-bottom: 0; cursor: pointer; user-select: none;">Show
+                    Passwords</label>
+            </div>
+
+            <div id="reg-error" style="color: var(--danger); font-size: 0.8rem; margin-bottom: 16px; display: none;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-bottom: 15px;">Register Account</button>
+            <a href="/" class="btn btn-ghost">Back to Login</a>
+        </form>
+    </div>
+
+    <script>
+        // Theme logic
+        const THEME_ORDER = ['color', 'dark', 'light'];
+        const THEME_LABELS = { 'color': '🌈', 'dark': '🌙', 'light': '☀️' };
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("arrow_theme", theme);
+            const btn = document.getElementById("btn-theme-register");
+            if (btn) btn.textContent = THEME_LABELS[theme] || '🌈';
+        }
+        function toggleTheme() {
+            const current = localStorage.getItem("arrow_theme") || "color";
+            const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+            setTheme(next);
+        }
+        const savedTheme = localStorage.getItem("arrow_theme") || "color";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        document.addEventListener("DOMContentLoaded", () => { setTheme(savedTheme); });
+
+        // OTP logic
+        let otpSent = false, otpCooldown = false;
+
+        async function sendOtp() {
+            const email = document.getElementById('reg-email').value.trim();
+            const errorDiv = document.getElementById('reg-error');
+            if (!email) { errorDiv.innerText = "Enter email first."; errorDiv.style.display = "block"; return; }
+            if (otpCooldown) { errorDiv.innerText = "Please wait 60s before resending."; errorDiv.style.display = "block"; return; }
+            const btn = document.getElementById('btn-send-otp');
+            btn.innerText = "Sending...";
+            btn.disabled = true;
+            otpCooldown = true;
+            try {
+                const res = await fetch('/api/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, purpose: 'register' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('otp-section').style.display = 'block';
+                    document.getElementById('otp-status').innerText = '(check inbox!)';
+                    otpSent = true;
+                    errorDiv.style.display = 'none';
+                    btn.innerText = 'Resend OTP';
+                    btn.disabled = false;
+                    setTimeout(() => { otpCooldown = false; }, 60000);
+                } else {
+                    errorDiv.innerText = data.message || "Failed to send OTP.";
+                    errorDiv.style.display = "block";
+                    btn.innerText = 'Get OTP';
+                    btn.disabled = false;
+                    otpCooldown = false;
+                }
+            } catch {
+                errorDiv.innerText = "Network error.";
+                errorDiv.style.display = "block";
+                btn.innerText = 'Get OTP';
+                btn.disabled = false;
+                otpCooldown = false;
+            }
+        }
+
+        // Registration submit
+        document.getElementById('register-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const otp = (document.getElementById('reg-otp').value || '').trim();
+            const errorDiv = document.getElementById('reg-error');
+
+            if (!otpSent || !otp) {
+                errorDiv.innerText = "Please get and enter the OTP sent to your email.";
+                errorDiv.style.display = "block";
+                return;
+            }
+            if (password !== confirm) { errorDiv.innerText = "Passwords do not match."; errorDiv.style.display = "block"; return; }
+            if (password.length < 6) { errorDiv.innerText = "Password must be at least 6 characters."; errorDiv.style.display = "block"; return; }
+            if (!/[A-Z]/.test(password)) { errorDiv.innerText = "Must contain at least one capital letter."; errorDiv.style.display = "block"; return; }
+
+            errorDiv.style.display = "none";
+            const btn = document.querySelector('button[type="submit"]');
+            btn.innerText = "Registering...";
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, email, otp })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Account created successfully! You can now log in.");
+                    window.location.href = "/";
+                } else {
+                    errorDiv.innerText = data.message || "Failed to register.";
+                    errorDiv.style.display = "block";
+                    btn.innerText = "Register Account";
+                    btn.disabled = false;
+                }
+            } catch {
+                errorDiv.innerText = "Network error.";
+                errorDiv.style.display = "block";
+                btn.innerText = "Register Account";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

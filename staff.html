@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <link rel="manifest" href="manifest.json">
+    <title>Staff Portal — Team Arrow</title>
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <style>
+        :root, [data-theme="color"] {
+            --bg: #0a0f1e;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-soft: rgba(255, 255, 255, 0.03);
+            --bg-card-solid: #111827;
+            --accent: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #ec4899;
+            --accent-cyan: #22d3ee;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-orange: #f97316;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            color-scheme: dark;
+            --radius: 18px;
+            --glow-purple: 0 0 30px rgba(99, 102, 241, 0.3);
+            --glow-green: 0 0 20px rgba(16, 185, 129, 0.3);
+            --gradient-1: radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+            --gradient-2: radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 60%);
+            --login-bg: radial-gradient(ellipse at 30% 30%, rgba(99, 102, 241, 0.2) 0%, transparent 60%),
+                       radial-gradient(ellipse at 70% 70%, rgba(236, 72, 153, 0.15) 0%, transparent 60%),
+                       linear-gradient(180deg, #0a0f1e 0%, #050810 100%);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --bg-active: #6366f1;
+            --text-active: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000000;
+            --bg-card: #000000;
+            --bg-soft: #111111;
+            --bg-card-solid: #000000;
+            --accent: #ffffff;
+            --accent-2: #ffffff;
+            --accent-3: #ffffff;
+            --accent-cyan: #ffffff;
+            --accent-green: #ffffff;
+            --accent-yellow: #ffffff;
+            --accent-red: #ffffff;
+            --accent-orange: #ffffff;
+            --text: #ffffff;
+            --text-muted: #cccccc;
+            --border: #ffffff;
+            color-scheme: dark;
+            --radius: 18px;
+            --glow-purple: none;
+            --glow-green: none;
+            --gradient-1: none;
+            --gradient-2: none;
+            --login-bg: #000000;
+            --glass-bg: #000000;
+            --glass-border: #ffffff;
+            --bg-active: #ffffff;
+            --text-active: #000000;
+        }
+
+        [data-theme="dark"] .btn,
+        [data-theme="dark"] .btn-login,
+        [data-theme="dark"] .btn-action,
+        [data-theme="dark"] .btn-logout,
+        [data-theme="dark"] .nav-btn,
+        [data-theme="dark"] .btn-secondary,
+        [data-theme="dark"] .period-card,
+        [data-theme="dark"] .staff-card {
+            background: #111827 !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: none !important;
+            -webkit-text-fill-color: #f8fafc !important;
+        }
+
+        [data-theme="dark"] .btn:active,
+        [data-theme="dark"] .btn-login:active,
+        [data-theme="dark"] .btn-action.active,
+        [data-theme="dark"] .btn-action:active,
+        [data-theme="dark"] .nav-btn.active {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border: 1px solid #ffffff !important;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --bg-card: #ffffff;
+            --bg-soft: #f9f9f9;
+            --bg-card-solid: #ffffff;
+            --accent: #000000;
+            --accent-2: #000000;
+            --accent-3: #000000;
+            --accent-cyan: #000000;
+            --accent-green: #000000;
+            --accent-yellow: #000000;
+            --accent-red: #000000;
+            --accent-orange: #000000;
+            --text: #000000;
+            --text-muted: #333333;
+            --border: #000000;
+            color-scheme: light;
+            --radius: 18px;
+            --glow-purple: none;
+            --glow-green: none;
+            --gradient-1: none;
+            --gradient-2: none;
+            --login-bg: #ffffff;
+            --glass-bg: #ffffff;
+            --glass-border: #000000;
+            --bg-active: #000000;
+            --text-active: #ffffff;
+        }
+
+        [data-theme="light"] .btn,
+        [data-theme="light"] .btn-login,
+        [data-theme="light"] .btn-action,
+        [data-theme="light"] .btn-logout,
+        [data-theme="light"] .nav-btn,
+        [data-theme="light"] .btn-secondary,
+        [data-theme="light"] .period-card,
+        [data-theme="light"] .staff-card {
+            background: #ffffff !important;
+            color: #1e1b4b !important;
+            border: 1px solid rgba(99, 102, 241, 0.45) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+            -webkit-text-fill-color: #1e1b4b !important;
+        }
+
+        [data-theme="light"] .btn:active,
+        [data-theme="light"] .btn-login:active,
+        [data-theme="light"] .btn-action.active,
+        [data-theme="light"] .btn-action:active,
+        [data-theme="light"] .nav-btn.active {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #000000 !important;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            background-image: var(--gradient-1), var(--gradient-2);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ── LOGIN SCREEN ───────────────────────── */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            background: var(--login-bg);
+            width: 100vw;
+            box-sizing: border-box;
+            transition: background 0.3s;
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent 70%);
+            pointer-events: none;
+        }
+
+        .login-card h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        /* Fix for Windows Chrome Dropdown Options */
+        select,
+        select option {
+            background: var(--bg-soft);
+            color: var(--text);
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            color-scheme: inherit;
+        }
+
+        [data-theme="dark"] select,
+        [data-theme="dark"] select option { background: #000000 !important; color: #ffffff !important; }
+        [data-theme="light"] select,
+        [data-theme="light"] select option { background: #ffffff !important; color: #000000 !important; }
+        [data-theme="color"] select,
+        [data-theme="color"] select option { background: #111827 !important; color: #f1f5f9 !important; }
+
+        /* ── CUSTOM DROPDOWN (replaces native <select>) ─────────────────── */
+        .custom-dropdown {
+            position: relative;
+            display: inline-block;
+            min-width: 110px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .custom-dropdown-selected {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 10px 12px;
+            height: 41px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-soft);
+            color: var(--text);
+            white-space: nowrap;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .custom-dropdown-selected::after {
+            content: '▾';
+            font-size: 0.75rem;
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        .custom-dropdown.open .custom-dropdown-selected {
+            border-color: var(--accent);
+        }
+
+        .custom-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 100%;
+            background: var(--bg-card-solid, var(--bg));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            z-index: 200;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            overflow: hidden;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .custom-dropdown.open .custom-dropdown-menu {
+            display: block;
+        }
+
+        .custom-dropdown-item {
+            padding: 9px 14px;
+            cursor: pointer;
+            color: var(--text);
+            background: transparent;
+            font-size: 0.85rem;
+            transition: background 0.15s;
+        }
+
+        .custom-dropdown-item:hover {
+            background: var(--bg-soft);
+        }
+
+        .custom-dropdown-item.selected {
+            background: var(--bg-active);
+            color: var(--text-active);
+            font-weight: 600;
+        }
+
+        .login-card label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        #login-error {
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        /* ── MAIN APP ───────────────────────────── */
+        #main-app {
+            display: none;
+        }
+
+        .top-bar {
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-bar .name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .top-bar .clock {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #22d3ee, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .top-bar .date-str {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-action.active {
+            background: var(--bg-active) !important;
+            color: var(--text-active) !important;
+            border-color: var(--bg-active) !important;
+            box-shadow: 0 2px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        /* ── ADMIN TABS ── */
+        .admin-tab {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--bg-soft);
+            color: var(--text-soft);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-tab.active {
+            background: var(--bg-active) !important;
+            color: var(--text-active) !important;
+            border-color: var(--bg-active) !important;
+        }
+
+        .btn-action:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        #btn-admin-view {
+            display: none;
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            padding: 7px 14px;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .content {
+            padding: 20px 10px;
+            max-width: 560px;
+            margin: 3px auto;
+        }
+
+        /* ── NOW / NEXT CARDS ───────────────────── */
+        .now-next-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .period-card {
+            flex: 1;
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+            margin: 3px;
+        }
+
+        .period-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .period-card.now {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 78, 59, 0.3));
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .period-card.now::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%);
+            pointer-events: none;
+        }
+
+        .period-card.next {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .period-card.next::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .period-card .label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .period-card.now .label {
+            color: var(--accent-green);
+        }
+
+        .period-card.next .label {
+            color: #a5b4fc;
+        }
+
+        .period-card .subject {
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .period-card .meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .period-card .time-str {
+            font-size: 0.78rem;
+            margin-top: 8px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .period-card.now .time-str {
+            color: rgba(16, 185, 129, 0.9);
+        }
+
+        .countdown {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            margin-top: 8px;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .free-chip {
+            display: inline-block;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── WEEKLY TABLE ── */
+        .week-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            min-width: 480px;
+        }
+
+        .week-table th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 6px;
+            text-align: center;
+            border: 1px solid var(--border);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .week-table th.today-col {
+            color: #a5b4fc;
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .week-table td {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 6px;
+            text-align: center;
+            border: 1px solid var(--border);
+            vertical-align: top;
+            min-width: 80px;
+        }
+
+        .week-table td.today-col {
+            background: rgba(99, 102, 241, 0.06);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .week-table td .subj {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.78rem;
+        }
+
+        .week-table td .grp {
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            margin-top: 2px;
+        }
+
+        .week-table td.free {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .week-table .period-head {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ── DAY SCHEDULE ───────────────────────── */
+        .section-title {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .period-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 3px 3px;
+            transition: all 0.3s;
+        }
+
+        .period-row:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(3px);
+        }
+
+        .period-row.current {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), rgba(255, 255, 255, 0.03));
+            box-shadow: 0 2px 16px rgba(16, 185, 129, 0.1);
+        }
+
+        .period-row .pnum {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            min-width: 24px;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .period-row .ptime {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            min-width: 90px;
+            font-weight: 500;
+        }
+
+        .period-row .psubject {
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .period-row .pclass {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .period-row .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .period-row.current .dot {
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        .period-row.break-row {
+            opacity: 0.45;
+        }
+
+        .period-row.done .psubject {
+            text-decoration: line-through;
+            opacity: 0.45;
+        }
+
+        /* ── NOTIFICATION BANNER ────────────────── */
+        #notif-banner {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            color: #a5b4fc;
+            font-weight: 500;
+        }
+
+        #notif-banner.hidden {
+            display: none;
+        }
+
+        /* ── NO CLASS BADGE ─────────────────────── */
+        .no-schedule {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .no-schedule .emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ── NOTIFY BADGE ON DOT ─────────────────── */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .period-row.current .dot {
+            animation: pulse 2s infinite;
+        }
+
+        /* ── HIGHLIGHT ANIMATION ────────────────── */
+        @keyframes highlightPulse {
+            0% {
+                background-color: rgba(99, 102, 241, 0.35);
+                transform: scale(1.02);
+            }
+
+            50% {
+                background-color: rgba(99, 102, 241, 0.1);
+                transform: scale(1);
+            }
+
+            100% {
+                background-color: rgba(255, 255, 255, 0.04);
+                transform: scale(1);
+            }
+        }
+
+        .highlight-pulse {
+            animation: highlightPulse 2s ease-out;
+            border: 2px solid var(--accent) !important;
+        }
+
+        /* ── STATUS BAR ─────────────────────────── */
+        .status-bar {
+            padding: 8px 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-bar.online {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-bar.offline {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-yellow);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        }
+    </style>
+
+    <!-- ── Mobile Responsive ── -->
+    <style>
+        @media (max-width: 600px) {
+
+            /* Login card full width */
+            .login-card {
+                max-width: 100%;
+                border-radius: 16px;
+                padding: 24px 20px;
+            }
+
+            #login-screen {
+                padding: 16px;
+            }
+
+            /* Top bar compact */
+            .top-bar {
+                padding: 10px 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .clock {
+                font-size: 0.9rem;
+                padding: 3px 8px;
+            }
+
+            .top-bar-actions {
+                gap: 6px;
+            }
+
+            .btn-action {
+                padding: 6px 10px;
+                font-size: 0.78rem;
+            }
+
+            .btn-logout {
+                padding: 5px 8px;
+                font-size: 0.76rem;
+            }
+
+            /* Content */
+            .content {
+                padding: 12px;
+            }
+
+            /* Now/Next cards: stack on very small screens */
+            .now-next-row {
+                flex-direction: column;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+
+            .period-card {
+                padding: 12px;
+            }
+
+            /* Period rows */
+            .period-row {
+                padding: 8px 10px;
+                gap: 6px;
+            }
+
+            .period-row .ptime {
+                min-width: 74px;
+                font-size: 0.65rem;
+            }
+
+            .period-row .pnum {
+                min-width: 20px;
+                font-size: 0.65rem;
+            }
+
+            .period-row .psubject {
+                font-size: 0.82rem;
+            }
+
+            /* Admin dashboard */
+            #admin-dashboard .period-card.next {
+                border-radius: 10px;
+            }
+
+            #admin-absences-section>div {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* ── CUSTOM DROPDOWN (replaces native <select>) ─────────────────── */
+        .custom-dropdown {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .custom-dropdown-selected {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-soft);
+            color: var(--text);
+            white-space: nowrap;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .custom-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .custom-dropdown.open .custom-dropdown-menu {
+            display: block;
+        }
+
+        .custom-dropdown-item {
+            padding: 8px 12px;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+        .custom-dropdown-item:hover {
+            background: var(--bg-soft);
+        }
+        .custom-dropdown-item.selected {
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── LOGIN ─────────────────────────────────── -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>👤 Staff Portal</h1>
+            <p>Team Arrow — Welcome back</p>
+            <label>Username</label>
+            <input id="staff-username" type="text" placeholder="Username" autocapitalize="none" autocorrect="off"
+                spellcheck="false" />
+            <label>Password</label>
+            <input id="staff-password" type="password" placeholder="Password" />
+            <button class="btn-login" onclick="doLogin()">Sign In</button>
+            <div id="theme-toggle-login" style="margin-top:20px; text-align:center;">
+                <label style="font-size:0.7rem; margin-bottom:4px; display:block;">Appearance</label>
+                <button id="btn-theme-login" onclick="toggleTheme()" class="theme-toggle-btn" style="width:100%; border:1px solid var(--border); border-radius:10px; padding:8px; background:var(--bg-soft); color:var(--text); font-size:0.85rem; cursor:pointer;">
+                    🌈 Color Theme
+                </button>
+            </div>
+            <div id="login-error">Invalid credentials. Try again.</div>
+        </div>
+    </div>
+
+    <!-- ── MAIN APP ───────────────────────────────── -->
+    <div id="main-app">
+        <div class="top-bar">
+            <div>
+                <div class="name" id="staff-greeting">Loading...</div>
+                <div class="date-str" id="today-str"></div>
+            </div>
+            <div class="clock" id="live-clock">--:--</div>
+            <div class="top-bar-actions">
+                <button class="btn-action" onclick="window.location.href='/'" style="color:var(--accent);">
+                    ⬅ Generator
+                </button>
+                <button class="btn-action" id="btn-weekly" onclick="toggleWeeklyView()">
+                    📋 Week
+                </button>
+                <button class="btn-action" id="btn-admin-view" onclick="toggleAdminView()">
+                    👑 Admin
+                </button>
+                <button class="btn-action" id="btn-toggle-notif" onclick="toggleNotifications()">
+                    🔕 Alert OFF
+                </button>
+                <button id="btn-theme-top" onclick="toggleTheme()" class="btn-action theme-toggle-btn" style="background:var(--bg-soft); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:6px 14px; font-size:0.85rem; cursor:pointer; min-width:110px;">
+                    🌈 Color
+                </button>
+                <button class="btn-logout" onclick="doLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="content" id="staff-dashboard">
+            <div id="notif-banner" class="hidden" onclick="requestNotifPermission()">
+                🔔 Tap to allow browser notification permissions
+            </div>
+
+            <div class="now-next-row">
+                <div class="period-card now" id="now-card">
+                    <div class="label">▶ Now</div>
+                    <div class="subject" id="now-subject">—</div>
+                    <div class="meta" id="now-class">No class</div>
+                    <div class="time-str" id="now-time"></div>
+                </div>
+                <div class="period-card next" id="next-card">
+                    <div class="label">⏭ Next</div>
+                    <div class="subject" id="next-subject">—</div>
+                    <div class="meta" id="next-class"></div>
+                    <div class="time-str" id="next-time"></div>
+                    <div class="countdown" id="next-countdown" style="display:none;"></div>
+                </div>
+            </div>
+
+            <div class="section-title">📅 Today's Schedule</div>
+            <div class="schedule-list" id="schedule-list">
+                <div class="no-schedule"><span class="emoji">🔄</span>Loading schedule...</div>
+            </div>
+
+            <!-- WEEKLY TIMETABLE VIEW -->
+            <div id="weekly-view" style="display:none; margin-bottom: 24px;">
+                <div class="section-title" style="margin-top:24px;">📋 Full Week Timetable</div>
+                <div id="weekly-table-wrap" style="overflow-x:auto;"></div>
+            </div>
+        </div>
+
+        <div class="content" id="admin-dashboard" style="display: none;">
+            <div class="section-title">👑 Admin Dashboard</div>
+
+            <!-- Tab Switcher -->
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <button id="admin-tab-absences" class="admin-tab active" onclick="switchAdminTab('absences')">
+                    🔴 Absences & Cover
+                </button>
+                <button id="admin-tab-all" class="admin-tab" onclick="switchAdminTab('all')">
+                    📋 All Staff
+                </button>
+
+                <button id="admin-tab-studyhall" class="admin-tab" onclick="switchAdminTab('studyhall')">
+                    📚 Study Hall Assign
+                </button>
+                <button id="admin-tab-roles" class="admin-tab" onclick="switchAdminTab('roles')">
+                    👑 Manage Roles
+                </button>
+            </div>
+
+            <!-- TAB 1: Absences & Cover -->
+            <div id="admin-absences-section">
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:6px;">Mark
+                        Staff Absent for Today</label>
+
+                    <div style="display:flex; gap:8px; margin-bottom: 8px; flex-wrap:wrap; align-items:flex-start;">
+                        <!-- Custom Autocomplete Container -->
+                        <div id="admin-staff-autocomplete-container"
+                            style="position:relative; flex:1; min-width:200px;">
+                            <input type="text" id="admin-staff-search" placeholder="🔍 Search and select staff..."
+                                oninput="handleStaffSearchInput()" onfocus="showStaffDropdown()"
+                                style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); font-size:0.85rem; font-family:'Inter',sans-serif;"
+                                autocomplete="off" />
+                            <input type="hidden" id="admin-staff-select" value="" />
+                            <div id="admin-staff-dropdown"
+                                style="display:none; position:absolute; top:calc(100% + 4px); left:0; width:100%; max-height:220px; overflow-y:auto; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; z-index:100; box-shadow:0 12px 40px rgba(0,0,0,0.5);">
+                                <!-- options generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Custom Dept Dropdown -->
+                        <div class="custom-dropdown" id="admin-staff-dept-dropdown" onclick="toggleCustomDropdown('admin-staff-dept-dropdown')">
+                            <div class="custom-dropdown-selected" id="admin-staff-dept-label">All Depts</div>
+                            <div class="custom-dropdown-menu" id="admin-staff-dept-menu">
+                                <div class="custom-dropdown-item selected" data-value="" onclick="selectCustomDropdown('admin-staff-dept-dropdown', '', 'All Depts', renderAdminStaffDropdown)">All Depts</div>
+                            </div>
+                        </div>
+                        <!-- Hidden native select kept for JS compatibility -->
+                        <select id="admin-staff-dept" style="display:none;" onchange="renderAdminStaffDropdown()">
+                            <option value="">All Depts</option>
+                        </select>
+                        <button class="btn-action"
+                            style="background:linear-gradient(135deg,#ef4444,#dc2626); height:41px; color:white; font-weight:700; border:none; padding:0 18px; box-shadow:0 4px 12px rgba(239,68,68,0.35);"
+                            onclick="markStaffAbsent()">Mark Absent</button>
+                    </div>
+                </div>
+
+                <div class="section-title">🔴 Today's Absences & Substitutions</div>
+                <div id="admin-absences-list" class="schedule-list">
+                    <div class="no-schedule">No absences marked for today.</div>
+                </div>
+            </div>
+
+            <!-- TAB 2: All Staff Timetables -->
+            <div id="admin-all-section" style="display:none;">
+                <div class="section-title" style="margin-bottom:8px;">📋 All Staff — Today's Periods</div>
+
+                <div style="display:flex; gap:10px; margin-bottom:12px;">
+                    <input type="text" id="all-staff-search" placeholder="🔍 Search staff..."
+                        oninput="renderAllStaffTimetables()"
+                        style="flex:1; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); font-size:0.85rem; font-family:'Inter',sans-serif;" />
+                    <!-- Custom Dept Dropdown -->
+                    <div class="custom-dropdown" id="all-staff-dept-dropdown" onclick="toggleCustomDropdown('all-staff-dept-dropdown')">
+                        <div class="custom-dropdown-selected" id="all-staff-dept-label">All Depts</div>
+                        <div class="custom-dropdown-menu" id="all-staff-dept-menu">
+                            <div class="custom-dropdown-item selected" data-value="" onclick="selectCustomDropdown('all-staff-dept-dropdown', '', 'All Depts', renderAllStaffTimetables)">All Depts</div>
+                        </div>
+                    </div>
+                    <!-- Hidden native select kept for JS compatibility -->
+                    <select id="all-staff-dept-filter" style="display:none;" onchange="renderAllStaffTimetables()">
+                        <option value="">All Depts</option>
+                    </select>
+                </div>
+
+                <div id="admin-all-staff-list">
+                    <div class="no-schedule">Loading...</div>
+                </div>
+            </div>
+
+
+
+            <!-- TAB 3: Study Hall Assign -->
+            <div id="admin-studyhall-section" style="display:none;">
+                <div class="section-title">📚 Study Hall Assignment (Timetable Collapse)</div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Classes with 3 or more absent
+                    periods today will appear here.</p>
+                <div id="admin-studyhall-list" class="schedule-list"></div>
+            </div>
+
+            <!-- TAB 4: Manage Roles -->
+            <div id="admin-roles-section" style="display:none;">
+                <div class="section-title" style="margin-bottom:8px;">👑 Admin Roles</div>
+                <div id="admin-roles-list">
+                    <div class="no-schedule">Loading...</div>
+                </div>
+            </div>
+
+            <button id="btn-back-timetable" class="btn-action"
+                style="width:100%; margin-top:20px; text-align:center; justify-content:center; display:flex;"
+                onclick="toggleAdminView()">⬅ Back to My Timetable</button>
+        </div>
+    </div>
+
+    <!-- ── FULL-SCREEN MODAL FOR SUB ASSIGNMENT ── -->
+    <div id="sub-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
+        <div
+            style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; width:90%; max-width:400px; max-height:80vh; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="margin:0; font-size:1.1rem; color:var(--text);" id="sub-modal-title">Select Cover Staff</h3>
+                <button onclick="document.getElementById('sub-modal').style.display='none'"
+                    style="background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <!-- Filters -->
+            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="sub-search-input" placeholder="🔍 Search staff name..."
+                        oninput="renderSubModalList()"
+                        style="flex:1; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); font-size:0.85rem;" />
+                </div>
+
+                <div style="display:flex; gap:8px; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; gap:6px; background:var(--bg-soft); padding:4px; border-radius:8px;">
+                        <button id="sub-tab-same" onclick="switchSubTab('same')"
+                            style="background:var(--accent); color:#000; border:none; padding:6px 10px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Same
+                            Class</button>
+                        <button id="sub-tab-other" onclick="switchSubTab('other')"
+                            style="background:transparent; color:var(--text-muted); border:none; padding:6px 10px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">All
+                            Free Staff</button>
+                    </div>
+
+                    <!-- Custom Sub Dept Dropdown -->
+                    <div class="custom-dropdown" id="sub-dept-dropdown" onclick="toggleCustomDropdown('sub-dept-dropdown')" style="min-width:90px;">
+                        <div class="custom-dropdown-selected" id="sub-dept-label" style="font-size:0.75rem; height:36px; padding:6px 10px;">All Depts</div>
+                        <div class="custom-dropdown-menu" id="sub-dept-menu">
+                            <div class="custom-dropdown-item selected" data-value="" onclick="selectCustomDropdown('sub-dept-dropdown', '', 'All Depts', renderSubModalList)">All Depts</div>
+                        </div>
+                    </div>
+                    <!-- Hidden native select kept for JS compatibility -->
+                    <select id="sub-dept-filter" style="display:none;" onchange="renderSubModalList()">
+                        <option value="">All Depts</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px; display:block; text-transform:uppercase; letter-spacing:0.04em;">Substitution Reason</label>
+                <input type="text" id="sub-reason-input" placeholder="e.g. Personal Leave, Medical..."
+                    style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); font-size:0.9rem;" />
+            </div>
+
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px; display:none;"
+                id="sub-modal-desc"></p>
+            <div id="sub-modal-list" style="overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:8px;">
+            </div>
+            <button onclick="document.getElementById('sub-modal').style.display='none'" class="btn-action"
+                style="margin-top:16px; width:100%; justify-content:center; padding:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="assets/js/socket.io.min.js"></script>
+    <script>
+        // ─── THEME ──────────────────────────────────────────────────────────
+        const THEME_ORDER = ['color', 'dark', 'light'];
+        const THEME_LABELS = { 'color': '🌈 Color', 'dark': '🌙 Dark', 'light': '☀️ Light' };
+
+        // ─── CUSTOM DROPDOWN UTILS ───────────────────────────────────────────
+        function toggleCustomDropdown(containerId) {
+            const dd = document.getElementById(containerId);
+            if (!dd) return;
+            // Close all other open custom dropdowns
+            document.querySelectorAll('.custom-dropdown.open').forEach(el => {
+                if (el.id !== containerId) el.classList.remove('open');
+            });
+            dd.classList.toggle('open');
+            event.stopPropagation();
+        }
+
+        function selectCustomDropdown(containerId, value, label, callbackFn) {
+            const dd = document.getElementById(containerId);
+            if (!dd) return;
+            // Update label
+            const labelEl = dd.querySelector('.custom-dropdown-selected');
+            if (labelEl) labelEl.textContent = label;
+            // Highlight selected item
+            dd.querySelectorAll('.custom-dropdown-item').forEach(item => {
+                item.classList.toggle('selected', item.dataset.value === value);
+            });
+            // Sync hidden native select value
+            const nativeSel = dd.nextElementSibling;
+            if (nativeSel && nativeSel.tagName === 'SELECT') nativeSel.value = value;
+            dd.classList.remove('open');
+            if (typeof callbackFn === 'function') callbackFn();
+            event.stopPropagation();
+        }
+
+        // Helper: populate a custom dropdown menu from an array of {value, label} objects
+        function populateCustomDropdown(menuId, labelId, items, callbackFn) {
+            const menu = document.getElementById(menuId);
+            if (!menu) return;
+            menu.innerHTML = '';
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'custom-dropdown-item' + (item.value === '' ? ' selected' : '');
+                div.dataset.value = item.value;
+                div.textContent = item.label;
+                div.onclick = (e) => {
+                    e.stopPropagation();
+                    // Determine container id by climbing up
+                    const container = div.closest('.custom-dropdown');
+                    if (container) selectCustomDropdown(container.id, item.value, item.label, callbackFn);
+                };
+                menu.appendChild(div);
+            });
+            // Reset label
+            const lbl = document.getElementById(labelId);
+            if (lbl) lbl.textContent = 'All Depts';
+        }
+
+        // Close custom dropdowns on outside click
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.custom-dropdown.open').forEach(el => el.classList.remove('open'));
+        });
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('arrow_theme', theme);
+            
+            document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+                const label = THEME_LABELS[theme] || '🌈 Color';
+                // Find if it's the login button (has "Theme" in text) or top-bar button
+                if (btn.id === 'btn-theme-login') {
+                    btn.textContent = label + ' Theme';
+                } else {
+                    btn.textContent = label;
+                }
+            });
+
+            // Force-apply select/option colors via JS since CSS can't style the
+            // native OS dropdown popup in Chrome/WebView
+            applySelectThemeStyles(theme);
+        }
+
+        function applySelectThemeStyles(theme) {
+            let bg, text;
+            if (theme === 'light')       { bg = '#ffffff'; text = '#000000'; }
+            else if (theme === 'color')  { bg = '#111827'; text = '#f1f5f9'; }
+            else                         { bg = '#000000'; text = '#ffffff'; } // dark
+            document.querySelectorAll('select').forEach(sel => {
+                sel.style.backgroundColor = bg;
+                sel.style.color = text;
+                Array.from(sel.options).forEach(opt => {
+                    opt.style.backgroundColor = bg;
+                    opt.style.color = text;
+                });
+            });
+        }
+
+        function toggleTheme() {
+            const current = localStorage.getItem('arrow_theme') || 'color';
+            const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+            setTheme(next);
+        }
+
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('arrow_theme') || 'color';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.addEventListener('DOMContentLoaded', () => {
+                setTheme(savedTheme);
+            });
+        })();
+
+        // ─── STATE ──────────────────────────────────────────────────────────
+        let myStaffId = null;
+        let myUsername = null;
+        let myAdminDept = null;
+        let myName = "Staff";
+        let timetable = null;
+        let periodTimes = []; // [{period:1, label:'P1', startMin:510, endMin:560, isBreak:false}, ...]
+        let todaySchedule = []; // [{period, subject, class, startMin, endMin, isBreak}]
+        let notifTimers = [];
+        let clockInterval = null;
+        let socket = null;
+        let livePollInterval = null;
+
+        // ─── DAY NAME NORMALIZER ─────────────────────────────────────────────
+        // Converts both full names ("Monday") and short names ("Mon") to 3-letter
+        // lowercase so that timetable day entries always match today correctly.
+        const DAY_ALIASES = {
+            sunday: 'sun', monday: 'mon', tuesday: 'tue', wednesday: 'wed',
+            thursday: 'thu', friday: 'fri', saturday: 'sat',
+            sun: 'sun', mon: 'mon', tue: 'tue', wed: 'wed',
+            thu: 'thu', fri: 'fri', sat: 'sat'
+        };
+        function normalizeDay(d) {
+            return DAY_ALIASES[(d || '').toLowerCase()] || (d || '').toLowerCase().slice(0, 3);
+        }
+
+        // ─── API FETCH HELPER ───────────────────────────────────────────────
+        /**
+         * Helper to wrap fetch with ngrok-skip-browser-warning header.
+         * This prevents the "(Offline Mode)" fallback caused by ngrok's warning page.
+         */
+        async function apiFetch(url, options = {}) {
+            const headers = {
+                'ngrok-skip-browser-warning': 'true',
+                ...(options.headers || {})
+            };
+            return fetch(url, { ...options, headers });
+        }
+
+        // ─── LOGIN ──────────────────────────────────────────────────────────
+        async function doLogin() {
+            const u = document.getElementById('staff-username').value.trim();
+            const p = document.getElementById('staff-password').value;
+            const err = document.getElementById('login-error');
+            err.style.display = 'none';
+
+            try {
+                const res = await apiFetch('/api/login', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p, device_name: navigator.userAgent.includes('Android') ? 'Android' : 'Device' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    myStaffId = data.staffId;
+                    myAdminDept = data.adminDept || null;
+                    await loadPortal();
+                } else {
+                    err.textContent = data.message || 'Invalid credentials.';
+                    err.style.display = 'block';
+                }
+            } catch (e) {
+                err.textContent = 'Server error. Try again.';
+                err.style.display = 'block';
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') {
+                doLogin();
+            }
+        });
+
+        async function doLogout() {
+            // Clear all pending notification timers to prevent spillover
+            for (let timer of notifTimers) clearTimeout(timer);
+            notifTimers = [];
+            scheduledNotifs.clear();
+
+            if (livePollInterval) clearInterval(livePollInterval);
+            if (clockInterval) clearInterval(clockInterval);
+
+            timetable = null;
+            myAdminDept = null;
+
+            await apiFetch('/api/logout', { method: 'POST', credentials: 'include' });
+            location.reload();
+        }
+
+        // ─── LOAD PORTAL ────────────────────────────────────────────────────
+        async function loadPortal() {
+            try {
+                const res = await apiFetch('/api/my-timetable', { credentials: 'include' });
+                const data = await res.json();
+
+                // Cache data for offline usage
+                if (data && !data.error) {
+                    localStorage.setItem('my_timetable_state', JSON.stringify(data));
+                }
+
+                if (data.error) { alert(data.error); return; }
+
+                myName = data.staffName || "Staff";
+                myUsername = data.username || null;
+                timetable = data;
+
+                document.getElementById('staff-greeting').textContent = `👤 ${myName}`;
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+
+                // Root admin has no personal teaching schedule — hide those sections
+                if (myUsername === 'admin') {
+                    const nowNextRow = document.querySelector('.now-next-row');
+                    const schedList = document.getElementById('schedule-list');
+                    const weeklyBtn = document.getElementById('btn-weekly');
+                    const weeklyView = document.getElementById('weekly-view');
+                    const adminBtn = document.getElementById('btn-admin-view');
+                    
+                    if (nowNextRow) nowNextRow.style.display = 'none';
+                    if (schedList) schedList.style.display = 'none';
+                    if (weeklyBtn) weeklyBtn.style.display = 'none';
+                    if (weeklyView) weeklyView.style.display = 'none';
+                    
+                    // Root admin stays on admin dashboard permanently
+                    if (adminBtn) adminBtn.classList.add('active');
+                    
+                    // Hide "Today's Schedule" label
+                    document.querySelectorAll('.section-title').forEach(el => {
+                        if (el.textContent.includes("Today's Schedule") && !el.closest('#admin-dashboard')) {
+                            el.style.display = 'none';
+                        }
+                    });
+                    
+                    // Open admin dashboard view immediately without delay
+                    const adminDash = document.getElementById('admin-dashboard');
+                    const mainDash = document.getElementById('staff-dashboard');
+                    if (mainDash) mainDash.style.display = 'none';
+                    if (adminDash) {
+                        adminDash.style.display = 'block';
+                        loadAdminData();
+                        renderAdminAbsences();
+                        
+                        // Prevent auto-focus/keyboard popup on load
+                        setTimeout(() => {
+                            if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+                                document.activeElement.blur();
+                            }
+                        }, 100);
+                    }
+                }
+
+                buildPeriodTimes(data.periodSchedule, data.periodsPerDay);
+                startClock();
+                checkNotifPermission();
+                setupSocket();
+                startLivePolling();
+            } catch (e) {
+                console.error("Fetch failed", e);
+                // Try to load from offline cache
+                const cachedDataStr = localStorage.getItem('my_timetable_state');
+                if (cachedDataStr) {
+                    try {
+                        const data = JSON.parse(cachedDataStr);
+                        myName = data.staffName || "Staff";
+                        myUsername = data.username || null;
+                        timetable = data;
+
+                        document.getElementById('staff-greeting').textContent = `👤 ${myName} (Offline Mode)`;
+                        document.getElementById('login-screen').style.display = 'none';
+                        document.getElementById('main-app').style.display = 'block';
+
+                        document.getElementById('staff-dashboard').querySelector('.section-title').innerHTML += " <span style='color:#f87171; font-size: 0.8em;'>(Offline)</span>";
+
+                        buildPeriodTimes(data.periodSchedule, data.periodsPerDay);
+                        startClock();
+                        checkNotifPermission();
+                        return;
+                    } catch (parseErr) {
+                        console.error("Cache parsing failed", parseErr);
+                    }
+                }
+                alert('Failed to load timetable and no offline cache available. Please check network.');
+            }
+        }
+
+        // ─── PERIOD TIME BUILDER ─────────────────────────────────────────────
+        function buildPeriodTimes(schedule, periodsPerDay) {
+            periodTimes = [];
+            if (!schedule || !schedule.startTime) {
+                // Default: 8:30am, 50 min periods, no breaks
+                let cur = 8 * 60 + 30;
+                for (let i = 1; i <= (periodsPerDay || 6); i++) {
+                    periodTimes.push({ period: i, label: `P${i}`, startMin: cur, endMin: cur + 50, isBreak: false });
+                    cur += 50;
+                }
+                return;
+            }
+
+            const [h, m] = schedule.startTime.split(':').map(Number);
+            let cur = h * 60 + m;
+            const duration = schedule.periodDuration || 50;
+            const breaks = schedule.breaks || [];
+
+            // breaks = [{afterPeriod: 2, duration: 15, label:'Break'}, ...]
+            let pNum = 1;
+            for (let i = 1; i <= (periodsPerDay || 6); i++) {
+                periodTimes.push({ period: pNum, label: `P${pNum}`, startMin: cur, endMin: cur + duration, isBreak: false });
+                cur += duration;
+                pNum++;
+
+                // Check if a break follows this period
+                const brk = breaks.find(b => b.afterPeriod === i);
+                if (brk) {
+                    periodTimes.push({ period: null, label: brk.label || 'Break', startMin: cur, endMin: cur + brk.duration, isBreak: true });
+                    cur += brk.duration;
+                }
+            }
+        }
+
+        function fmtTime(totalMin) {
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            const hh = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+            return `${hh}:${String(m).padStart(2, '0')} ${ampm}`;
+        }
+
+        // ─── LIVE SOCKET UPDATES ──────────────────────────────────────────────
+        function setupSocket() {
+            if (socket) return;
+            if (typeof io === 'undefined') {
+                console.warn("Socket.io failed to load.");
+                return;
+            }
+
+            socket = io({
+                reconnection: true,
+                reconnectionAttempts: Infinity,
+                reconnectionDelay: 1000
+            });
+
+            socket.on('connect', () => {
+                console.log("Connected to live server for updates");
+                socket.emit('authenticated');
+            });
+
+            socket.on('state_update', async () => {
+                try {
+                    const res = await apiFetch('/api/my-timetable', {
+                        headers: { 'Cache-Control': 'no-cache' },
+                        credentials: 'include'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        timetable = data;
+                        buildPeriodTimes(data.periodSchedule, data.periodsPerDay);
+
+                        const now = new Date();
+                        updateScheduleDisplay(now);
+                        if (typeof renderWeeklyTimetable === 'function' && weeklyVisible) {
+                            renderWeeklyTimetable();
+                        }
+
+                        if (document.getElementById('admin-dashboard').style.display === 'block') {
+                            loadAdminData(); // refresh admin view too if open
+                        }
+                        // Notifications removed from standard background updates
+                    }
+                } catch (e) {
+                    console.error("Failed to fetch live update", e);
+                }
+            });
+
+            socket.on('timetable_published', () => {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification("Timetable Published", { body: "⚠️ The master timetable was just republished by the Admin! Your schedule has been updated." });
+                }
+            });
+
+            socket.on('sub_assigned', (data) => {
+                const grp = data.groupKey ? `(${data.groupKey})` : '';
+                const myUser = data.subUsername || myName || myStaffId;
+                let msg = `${data.absentName || 'Staff'} is absent so the P${data.period} ${data.subjectName} ${grp} is assigned for you (${myUser}).`;
+                if (data.reason) msg += `\nReason: ${data.reason}`;
+
+                // Desktop Notification if supported
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    const notif = new Notification("New Cover Assignment", { body: msg, icon: '/favicon.ico' });
+                    notif.onclick = function () {
+                        window.focus();
+                        if (window.highlightPeriod) window.highlightPeriod(String(data.period));
+                    };
+                }
+
+                // Android App Notification (if running in the WebView)
+                if (window.Android && window.Android.showNotification) {
+                    window.Android.showNotification("New Cover Assignment", msg, String(data.period));
+                } else if (!('Notification' in window && Notification.permission === 'granted')) {
+                    alert(msg); // fallback
+                }
+            });
+        }
+
+        function startLivePolling() {
+            if (livePollInterval) clearInterval(livePollInterval);
+            livePollInterval = setInterval(async () => {
+                if (!navigator.onLine) return; // skip if offline
+
+                try {
+                    const res = await apiFetch('/api/my-timetable', {
+                        headers: { 'Cache-Control': 'no-cache' },
+                        credentials: 'include'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+
+                        const oldRaw = JSON.stringify(timetable?.schedule || []);
+                        const newRaw = JSON.stringify(data.schedule || []);
+                        const oldPeriods = JSON.stringify(timetable?.periodSchedule || {});
+                        const newPeriods = JSON.stringify(data.periodSchedule || {});
+                        const oldSubs = JSON.stringify(timetable?.subs || {});
+                        const newSubs = JSON.stringify(data.subs || {});
+                        const oldAbs = JSON.stringify(timetable?.absences || {});
+                        const newAbs = JSON.stringify(data.absences || {});
+
+                        if (oldRaw !== newRaw || oldPeriods !== newPeriods || oldSubs !== newSubs || oldAbs !== newAbs) {
+                            timetable = data;
+                            buildPeriodTimes(data.periodSchedule, data.periodsPerDay);
+
+                            const now = new Date();
+                            updateScheduleDisplay(now);
+                            if (typeof renderWeeklyTimetable === 'function' && weeklyVisible) {
+                                renderWeeklyTimetable();
+                            }
+
+                            if (document.getElementById('admin-dashboard').style.display === 'block') {
+                                loadAdminData();
+                            }
+
+                            if ('Notification' in window && Notification.permission === 'granted') {
+                                new Notification("Timetable Updated", { body: "⚠️ The periods were changed by the Admin! Your timetable has been automatically updated." });
+                            }
+                        }
+                    }
+                } catch (e) { }
+            }, 10000); // 10 seconds
+        }
+
+        // ─── CLOCK + LIVE UPDATE ─────────────────────────────────────────────
+        function startClock() {
+            function tick() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('live-clock').textContent = timeStr;
+
+                const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                document.getElementById('today-str').textContent =
+                    `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+                updateScheduleDisplay(now);
+            }
+            tick();
+            clockInterval = setInterval(tick, 1000);
+        }
+
+        function getEffectiveStaffSchedule(staffId, rawSchedule, overridesForToday, subsForToday, dateStr) {
+            const todayCode = normalizeDay(new Date(dateStr).toLocaleString('en-US', { weekday: 'short' }).toLowerCase());
+
+            // Gather normal classes
+            let todayEntries = (rawSchedule || [])
+                .filter(e => e.day && normalizeDay(e.day) === todayCode)
+                .map(e => ({ ...e }));
+
+            // Apply Overrides
+            if (overridesForToday) {
+                for (const [gk, groupOverrides] of Object.entries(overridesForToday)) {
+                    for (const [pNumStr, override] of Object.entries(groupOverrides)) {
+
+                        // If this staff's class was shifted to a different period
+                        if (override.type === 'SHIFTED' && override.originalStaffId === staffId) {
+                            const idx = todayEntries.findIndex(e => e.period === override.originalPeriod && (e.groupKey || '').trim() === gk.trim());
+                            let oldSubj = 'Class';
+                            if (idx > -1) {
+                                oldSubj = todayEntries[idx].subjectName;
+                                todayEntries.splice(idx, 1);
+                            }
+                            if (!todayEntries.find(e => e.period === parseInt(pNumStr) && e.isShifted)) {
+                                todayEntries.push({
+                                    period: parseInt(pNumStr),
+                                    subjectName: oldSubj,
+                                    groupKey: gk,
+                                    isShifted: true
+                                });
+                            }
+                        }
+
+                        // If this staff was assigned to supervise Study Hall
+                        if (override.type === 'STUDY_HALL' && override.staffId === staffId) {
+                            const existingIdx = todayEntries.findIndex(e => e.period === parseInt(pNumStr));
+                            if (existingIdx > -1) todayEntries.splice(existingIdx, 1);
+
+                            todayEntries.push({
+                                period: parseInt(pNumStr),
+                                subjectName: override.name || 'Study Hall',
+                                groupKey: gk,
+                                isStudyHall: true
+                            });
+                        }
+                    }
+                }
+            }
+
+            // Apply Substitutions (including Combined Classes)
+            if (subsForToday) {
+                for (const [absentId, pMap] of Object.entries(subsForToday)) {
+                    for (const [pNumStr, subInfo] of Object.entries(pMap)) {
+                        const subId = typeof subInfo === 'object' ? subInfo?.subStaffId : subInfo;
+                        if (subId === staffId) {
+                            const pNum = parseInt(pNumStr);
+                            // Avoid duplicates if they already have something here (e.g. Study Hall might be in overrides)
+                            if (!todayEntries.find(e => e.period === pNum)) {
+                                todayEntries.push({
+                                    period: pNum,
+                                    subjectName: (typeof subInfo === 'object' && subInfo.subjectName) ? subInfo.subjectName : 'Substitution',
+                                    groupKey: (typeof subInfo === 'object' && subInfo.groupKey) ? subInfo.groupKey : '',
+                                    isCover: true,
+                                    isCombined: (typeof subInfo === 'object' && subInfo.isCombined)
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+
+            return todayEntries.sort((a, b) => a.period - b.period);
+        }
+
+        // ─── SCHEDULE DISPLAY ────────────────────────────────────────────────
+        function updateScheduleDisplay(now) {
+            if (myUsername === 'admin') return;
+
+            const todayStr = now.toISOString().split('T')[0];
+            const curMin = now.getHours() * 60 + now.getMinutes();
+
+            const rawSchedule = timetable?.schedule;
+            const overrides = timetable?.classOverrides?.[todayStr] || {};
+            const subs = timetable?.subs?.[todayStr] || {};
+
+            const effectiveEntries = getEffectiveStaffSchedule(myStaffId, rawSchedule, overrides, subs, todayStr);
+            const todayMap = {}; // period (1-based) -> {subject, classLabel, isCover, isAbsent, isStudyHall, isShifted}
+
+            effectiveEntries.forEach(e => {
+                todayMap[e.period] = {
+                    subject: e.isCover ? `🔄 COVER: ${e.subjectName}` : (e.subjectName || 'Class'),
+                    classLabel: e.isCover ? `${e.groupKey || ''} (Sub)` : (e.groupKey || ''),
+                    isCover: e.isCover,
+                    isAbsent: false,
+                    isStudyHall: e.isStudyHall,
+                    isShifted: e.isShifted,
+                    isCombined: e.isCombined
+                };
+            });
+
+            // Apply Absences to my timetable
+            const myAbsences = timetable?.absences?.[todayStr] || [];
+
+            // 1. Am I marked absent?
+            if (myAbsences.includes(myStaffId)) {
+                for (let pNum in todayMap) {
+                    todayMap[pNum].isAbsent = true;
+                    todayMap[pNum].subject = `❌ ABSENT: ${todayMap[pNum].subject}`;
+                }
+            }
+
+            // Build the visual list
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = '';
+
+            let nowEntry = null, nextEntry = null;
+
+            for (const slot of periodTimes) {
+                const row = document.createElement('div');
+                const isCurrent = !slot.isBreak && curMin >= slot.startMin && curMin < slot.endMin;
+                const isDone = curMin >= slot.endMin;
+                const isFuture = curMin < slot.startMin;
+
+                if (slot.isBreak) {
+                    row.className = 'period-row break-row';
+                    row.innerHTML = `
+        <div class="dot"></div>
+        <div class="pnum">—</div>
+        <div class="ptime">${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}</div>
+        <div class="psubject" style="opacity:0.5; font-size:0.8rem;">☕ ${slot.label}</div>`;
+                } else {
+                    const assign = todayMap[slot.period];
+                    row.className = 'period-row' + (isCurrent ? ' current' : '') + (isDone ? ' done' : '');
+                    row.innerHTML = `
+        <div class="dot"></div>
+        <div class="pnum">${slot.label}</div>
+        <div class="ptime">${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}</div>
+        <div class="psubject">${assign ? assign.subject : '<span class="free-chip">Free</span>'}</div>
+        ${assign ? `<div class="pclass">${assign.classLabel}</div>` : ''}`;
+
+                    if (isCurrent && assign) nowEntry = { ...slot, ...assign };
+                    if (!nowEntry && !nextEntry && isFuture && assign) nextEntry = { ...slot, ...assign };
+                }
+                list.appendChild(row);
+            }
+
+            if (periodTimes.length === 0) {
+                list.innerHTML = '<div class="no-schedule"><span class="emoji">📭</span>No period times configured yet.<br>Ask admin to set period schedule.</div>';
+            }
+
+            // Update NOW card
+            if (nowEntry) {
+                document.getElementById('now-subject').textContent = nowEntry.subject || '—';
+                document.getElementById('now-class').textContent = nowEntry.classLabel || '';
+                document.getElementById('now-time').textContent = `${fmtTime(nowEntry.startMin)} – ${fmtTime(nowEntry.endMin)}`;
+            } else {
+                document.getElementById('now-subject').textContent = '—';
+                document.getElementById('now-class').textContent = 'No class now';
+                document.getElementById('now-time').textContent = '';
+            }
+
+            // Update NEXT card
+            if (nextEntry) {
+                document.getElementById('next-subject').textContent = nextEntry.subject || '—';
+                document.getElementById('next-class').textContent = nextEntry.classLabel || '';
+                document.getElementById('next-time').textContent = `${fmtTime(nextEntry.startMin)} – ${fmtTime(nextEntry.endMin)}`;
+                const minsLeft = nextEntry.startMin - curMin;
+                const cd = document.getElementById('next-countdown');
+                cd.style.display = 'inline-block';
+                cd.textContent = minsLeft <= 60 ? `In ${minsLeft} min` : `In ${Math.floor(minsLeft / 60)}h ${minsLeft % 60}m`;
+            } else {
+                document.getElementById('next-subject').textContent = '—';
+                document.getElementById('next-class').textContent = 'No more classes today';
+                document.getElementById('next-time').textContent = '';
+                document.getElementById('next-countdown').style.display = 'none';
+            }
+
+            scheduleNotifications(todayMap, curMin);
+        }
+
+        // ─── NOTIFICATIONS ─────────────────────────────────────────────────
+        function checkNotifPermission() {
+            if (!('Notification' in window)) return;
+            if (Notification.permission === 'default') {
+                document.getElementById('notif-banner').classList.remove('hidden');
+            }
+        }
+
+        function requestNotifPermission() {
+            Notification.requestPermission().then(p => {
+                if (p === 'granted') {
+                    document.getElementById('notif-banner').classList.add('hidden');
+                }
+            });
+        }
+
+        let scheduledNotifs = new Set();
+        function scheduleNotifications(todayMap, curMin) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+            for (const slot of periodTimes) {
+                if (slot.isBreak) continue;
+                const assign = todayMap[slot.period];
+                if (!assign) continue;
+
+                const warnMin = slot.startMin - 5; // 5 min before
+                const key = `notif-${slot.period}-${slot.startMin}`;
+                if (scheduledNotifs.has(key)) continue;
+                if (curMin >= slot.startMin) continue; // already started
+
+                const msUntilWarn = (warnMin - curMin) * 60 * 1000;
+                if (msUntilWarn < 0) continue;
+
+                scheduledNotifs.add(key);
+                const timerId = setTimeout(() => {
+                    const notif = new Notification(`⏰ Class in 5 min — ${assign.subject}`, {
+                        body: `${assign.classLabel} | ${fmtTime(slot.startMin)} – ${fmtTime(slot.endMin)}`,
+                        icon: '/favicon.ico',
+                        tag: key
+                    });
+                    notif.onclick = function () {
+                        window.focus();
+                        if (window.highlightPeriod) window.highlightPeriod(String(slot.period));
+                    };
+                }, msUntilWarn);
+                notifTimers.push(timerId);
+            }
+        }
+
+        // ─── ADMIN DASHBOARD LOGIC ──────────────────────────────────────────
+        let adminData = null; // {staff, staffSchedule, periodSchedule, absences, subs}
+        let allowNotifs = false;
+
+        function toggleNotifications() {
+            allowNotifs = !allowNotifs;
+            const btn = document.getElementById('btn-toggle-notif');
+            if (allowNotifs) {
+                btn.innerHTML = '🔔 Alert ON';
+                btn.classList.add('active');
+                requestNotifPermission();
+            } else {
+                btn.innerHTML = '🔕 Alert OFF';
+                btn.classList.remove('active');
+            }
+        }
+
+        let weeklyVisible = false;
+
+        function toggleWeeklyView() {
+            weeklyVisible = !weeklyVisible;
+            const weeklyView = document.getElementById('weekly-view');
+            const btn = document.getElementById('btn-weekly');
+            if (weeklyVisible) {
+                weeklyView.style.display = 'block';
+                btn.className = 'btn-action active';
+                btn.innerHTML = '📅 Today';
+                renderWeeklyTimetable();
+            } else {
+                weeklyView.style.display = 'none';
+                btn.className = 'btn-action';
+                btn.innerHTML = '📋 Week';
+            }
+        }
+
+        function renderWeeklyTimetable() {
+            const wrap = document.getElementById('weekly-table-wrap');
+            if (!wrap) return;
+
+            const blocks = timetable?.schedule || [];
+            if (!blocks || blocks.length === 0) {
+                wrap.innerHTML = '<div class="no-schedule">📭 No timetable data. Ask admin to click "Save to Staff Portal".</div>';
+                return;
+            }
+
+            // Determine days from the blocks
+            const daySet = new Set(blocks.map(b => b.day).filter(Boolean));
+            const orderedDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].filter(d => daySet.has(d));
+            if (orderedDays.length === 0) {
+                const fullDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+                fullDays.forEach(d => { if (daySet.has(d)) orderedDays.push(d); });
+            }
+            if (orderedDays.length === 0) daySet.forEach(d => orderedDays.push(d));
+
+            const TODAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayFull = TODAY_NAMES[new Date().getDay()];
+            const todayShort = todayFull.slice(0, 3);
+
+            // Build lookup: day -> period -> assign
+            const lookup = {};
+            for (const b of blocks) {
+                if (!b.day || !b.period) continue;
+                if (!lookup[b.day]) lookup[b.day] = {};
+                lookup[b.day][b.period] = {
+                    subject: b.subjectName || b.subject || 'Class',
+                    groupKey: b.groupKey || b.classLabel || ''
+                };
+            }
+
+            const periodsOnly = periodTimes.filter(s => !s.isBreak);
+            if (periodsOnly.length === 0) {
+                const maxP = Math.max(...blocks.map(b => b.period || 0));
+                for (let i = 1; i <= Math.max(maxP, 6); i++) {
+                    periodsOnly.push({ period: i, label: 'P' + i, startMin: 0, endMin: 0, isBreak: false });
+                }
+            }
+
+            // Render table
+            let html = '<table class="week-table"><thead><tr>';
+            html += '<th>Period</th>';
+            for (const day of orderedDays) {
+                const isToday = day === todayFull || day === todayShort || normalizeDay(day) === normalizeDay(todayFull);
+                html += `<th class="${isToday ? 'today-col' : ''}">${day}${isToday ? ' 📍' : ''}</th>`;
+            }
+            html += '</tr></thead><tbody>';
+
+            for (const slot of periodsOnly) {
+                html += '<tr>';
+                const timeStr = slot.startMin ? `<br><span style="color:var(--text-muted);font-size:0.6rem;">${fmtTime(slot.startMin)}</span>` : '';
+                html += `<td><span class="period-head">${slot.label}</span>${timeStr}</td>`;
+                for (const day of orderedDays) {
+                    const isToday = day === todayFull || day === todayShort || normalizeDay(day) === normalizeDay(todayFull);
+                    const assign = (lookup[day] || {})[slot.period];
+                    if (assign) {
+                        html += `<td class="${isToday ? 'today-col' : ''}"><div class="subj">${assign.subject}</div><div class="grp">${assign.groupKey}</div></td>`;
+                    } else {
+                        html += `<td class="free ${isToday ? 'today-col' : ''}">—</td>`;
+                    }
+                }
+                html += '</tr>';
+            }
+
+            html += '</tbody></table>';
+            wrap.innerHTML = html;
+        }
+
+        async function toggleAdminView() {
+            // Root admin cannot leave admin view
+            if (myUsername === 'admin') return;
+
+            const mainDash = document.getElementById('staff-dashboard');
+            const adminDash = document.getElementById('admin-dashboard');
+
+            if (adminDash.style.display === 'none') {
+                mainDash.style.display = 'none';
+                document.getElementById('weekly-view').style.display = 'none'; // hide weekly if open
+                const btn = document.getElementById('btn-weekly');
+                if (btn) { btn.classList.remove('active'); btn.innerHTML = '📋 Week'; }
+                weeklyVisible = false;
+
+                adminDash.style.display = 'block';
+
+                // Restrict UI based on username
+                const rolesTabBtn = document.getElementById('admin-tab-roles');
+                if (rolesTabBtn) {
+                    if (myUsername !== 'admin') {
+                        rolesTabBtn.style.display = 'none';
+                        if (typeof switchAdminTab === 'function') switchAdminTab('absences'); // force fallback to absences
+                    } else {
+                        rolesTabBtn.style.display = ''; // Restore flexbox model
+                    }
+                }
+
+                // Hide Back to Timetable button for root admin
+                const backBtn = document.getElementById('btn-back-timetable');
+                if (backBtn) {
+                    backBtn.style.display = myUsername === 'admin' ? 'none' : 'flex';
+                }
+
+                await loadAdminData();
+                renderAdminAbsences();
+                if (typeof switchAdminTab === 'function') switchAdminTab('absences');
+            } else {
+                adminDash.style.display = 'none';
+                // Only show personal timetable if NOT the root admin
+                if (myUsername !== 'admin') {
+                    mainDash.style.display = 'block';
+                }
+            }
+        }
+
+        let visibleStaffIds = new Set();
+        async function loadAdminData() {
+            try {
+                const res = await fetch('/api/admin/today-data', { credentials: 'include' });
+                const data = await res.json();
+                if (data.error) return;
+                adminData = data;
+
+                // Calculate visible staff for dept admins
+                visibleStaffIds.clear();
+                if (myAdminDept) {
+                    const deptGroups = new Set();
+                    adminData.staff.filter(st => st.department === myAdminDept).forEach(st => {
+                        (adminData.staffSchedule[st.id] || []).forEach(e => {
+                            if (e.groupKey) deptGroups.add(e.groupKey);
+                        });
+                    });
+
+                    adminData.staff.forEach(s => {
+                        if (s.department === myAdminDept) {
+                            visibleStaffIds.add(s.id);
+                        } else {
+                            const teachesDept = (adminData.staffSchedule[s.id] || []).some(e => {
+                                if (e.groupKey && deptGroups.has(e.groupKey)) return true;
+                                if (e.groupKey && e.groupKey.toLowerCase().includes(myAdminDept.toLowerCase())) return true;
+                                return false;
+                            });
+                            if (teachesDept) visibleStaffIds.add(s.id);
+                        }
+                    });
+                } else {
+                    adminData.staff.forEach(s => visibleStaffIds.add(s.id));
+                }
+
+                // Populate department filter based on unique departments in visible staff
+                const visibleStaffObj = adminData.staff.filter(s => visibleStaffIds.has(s.id));
+                const deptSelect = document.getElementById('admin-staff-dept');
+                deptSelect.innerHTML = '<option value="">All Depts</option>';
+                const depts = new Set(visibleStaffObj.map(s => s.department).filter(Boolean));
+                depts.forEach(d => {
+                    deptSelect.innerHTML += `<option value="${d}">${d}</option>`;
+                });
+
+                // Sync custom dropdowns for admin-staff-dept and all-staff-dept
+                const deptItems = [{ value: '', label: 'All Depts' }, ...Array.from(depts).map(d => ({ value: d, label: d }))];
+                populateCustomDropdown('admin-staff-dept-menu', 'admin-staff-dept-label', deptItems, renderAdminStaffDropdown);
+                populateCustomDropdown('all-staff-dept-menu', 'all-staff-dept-label', deptItems, renderAllStaffTimetables);
+                populateCustomDropdown('sub-dept-menu', 'sub-dept-label', deptItems, renderSubModalList);
+
+                renderAdminStaffDropdown();
+                renderAdminAbsences();
+                if (document.getElementById('admin-all-section').style.display === 'block') renderAllStaffTimetables();
+                if (document.getElementById('admin-roles-section').style.display === 'block') renderAdminRoles();
+
+                // Restore active admin tab
+                try {
+                    const savedTab = localStorage.getItem('active_admin_tab');
+                    if (savedTab) {
+                        switchAdminTab(savedTab);
+                    }
+                } catch (e) { }
+
+            } catch (e) { console.error("Admin load error", e); }
+        }
+
+        let selectedAbsentStaffId = "";
+
+        function handleStaffSearchInput() {
+            selectedAbsentStaffId = "";
+            document.getElementById('admin-staff-select').value = "";
+            renderAdminStaffDropdown();
+        }
+
+        function showStaffDropdown() {
+            document.getElementById('admin-staff-dropdown').style.display = 'block';
+            renderAdminStaffDropdown();
+        }
+
+                document.addEventListener('click', (e) => {
+            if (!e.target.closest('#admin-staff-autocomplete-container') && !e.target.closest('#admin-staff-dept-dropdown')) {
+                const dd = document.getElementById('admin-staff-dropdown');
+                if (dd) dd.style.display = 'none';
+            }
+        });
+
+        function renderAdminStaffDropdown() {
+            const list = document.getElementById('admin-staff-dropdown');
+            const searchQ = document.getElementById('admin-staff-search').value.toLowerCase();
+            const deptFilter = document.getElementById('admin-staff-dept').value;
+
+            list.innerHTML = '';
+
+            if (!adminData || !adminData.staff) return;
+
+            let filtered = adminData.staff.filter(s => {
+                if (!visibleStaffIds.has(s.id)) return false;
+                if (searchQ && selectedAbsentStaffId === "" && !s.name.toLowerCase().includes(searchQ)) return false;
+                if (deptFilter && s.department !== deptFilter) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div style="padding:10px; color:var(--text-muted); font-size:0.85rem; text-align:center;">No matches found</div>';
+                return;
+            }
+
+            filtered.forEach(s => {
+                const item = document.createElement('div');
+                item.style.cssText = 'padding:10px 12px; cursor:pointer; border-bottom:1px solid var(--border); font-size:0.85rem; display:flex; align-items:center; justify-content:space-between; gap:8px;';
+                item.onmouseover = () => item.style.background = 'var(--bg-soft)';
+                item.onmouseout = () => item.style.background = 'transparent';
+
+                const deptBadge = s.department ? `<span style="background:var(--bg-soft); border:1px solid var(--border); padding:2px 6px; border-radius:4px; font-size:0.65rem; color:var(--text-muted);">${s.department}</span>` : '';
+                item.innerHTML = `<div style="display:flex; align-items:center; gap:6px;">👤 <span style="font-weight:bold;">${s.name}</span></div> ${deptBadge}`;
+
+                item.onclick = () => {
+                    document.getElementById('admin-staff-search').value = s.name;
+                    document.getElementById('admin-staff-select').value = s.id;
+                    selectedAbsentStaffId = s.id;
+                    list.style.display = 'none';
+                };
+                list.appendChild(item);
+            });
+        }
+
+        async function markStaffAbsent() {
+            const staffId = document.getElementById('admin-staff-select').value;
+            if (!staffId) return alert("Select a staff member first.");
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            await apiFetch('/api/admin/mark-absent', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ date: todayStr, staffId: staffId, isAbsent: true })
+            });
+            loadAdminData();
+        }
+
+        async function notifySub(absentId, subId, pNum, subjectName, groupKey) {
+            console.log("notifySub called with:", { absentId, subId, pNum, subjectName, groupKey });
+
+            if (!absentId || !subId || pNum === undefined || pNum === null) {
+                console.error("Validation failed for notifySub:", { absentId, subId, pNum });
+                alert("Cannot send notification: Missing staff or period information.");
+                return;
+            }
+
+            const payload = {
+                date: new Date().toISOString().split('T')[0],
+                absentStaffId: absentId,
+                subStaffId: subId,
+                period: pNum,
+                subInfo: { subStaffId: subId, subjectName, groupKey }
+            };
+
+            try {
+                // Re-trigger the sub assignment endpoint with the same data to just fire the socket event
+                const res = await apiFetch('/api/admin/assign-sub', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errData = await res.json();
+                    console.error("Server returned error:", errData);
+                    alert(`Failed to send notification: ${errData.error || res.statusText}`);
+                } else {
+                    alert('Notification sent to ' + subId);
+                }
+            } catch (error) {
+                console.error("Network error in notifySub:", error);
+                alert("Network error while sending notification.");
+            }
+        }
+
+        async function markStaffPresent(staffId) {
+            if (!staffId) return;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            await apiFetch('/api/admin/mark-absent', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ date: todayStr, staffId: staffId, isAbsent: false })
+            });
+            loadAdminData();
+        }
+
+        function renderAdminAbsences() {
+            const list = document.getElementById('admin-absences-list');
+            list.innerHTML = '';
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const dailyAbs = adminData.absences[todayStr] || [];
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayName = dayNames[new Date().getDay()];
+            const todayCode = normalizeDay(todayName);
+
+
+            // ------------------------------------------------------
+
+            if (dailyAbs.length === 0) {
+                list.innerHTML = '<div class="no-schedule">No absences marked for today.</div>';
+                return;
+            }
+
+            dailyAbs.forEach(absentId => {
+                if (!visibleStaffIds.has(absentId)) return;
+
+                const staffObj = adminData.staff.find(s => s.id === absentId);
+                if (!staffObj) return;
+
+                const block = document.createElement('div');
+                block.className = 'period-card next';
+                block.style.marginBottom = '10px';
+
+                // Header with name and Undo button
+                const headerDiv = document.createElement('div');
+                headerDiv.style.display = 'flex';
+                headerDiv.style.justifyContent = 'space-between';
+                headerDiv.style.alignItems = 'center';
+
+                headerDiv.innerHTML = `
+                    <div class="subject" style="color: var(--accent-red); margin: 0;">🔴 ${staffObj.name} (Absent)</div>
+                    <button onclick="markStaffPresent('${absentId}')" class="btn-action" style="padding:4px 8px; font-size:0.75rem;" title="Undo Absence">Undo</button>
+                `;
+                block.appendChild(headerDiv);
+
+                // ✅ CORRECT: staffSchedule[id] is an ARRAY of {groupKey, day, period, subjectName, subjectType}
+                const todayEntries = (adminData.staffSchedule[absentId] || [])
+                    .filter(e => e.day && normalizeDay(e.day) === todayCode)
+                    .sort((a, b) => a.period - b.period);
+
+                const subsForStaff = (adminData.subs[todayStr] || {})[absentId] || {};
+
+                if (todayEntries.length === 0) {
+                    block.innerHTML += `<div class="meta" style="margin-top:6px; color:var(--text-muted);">No classes scheduled today.</div>`;
+                } else {
+                    todayEntries.forEach(e => {
+                        const pNum = e.period;
+                        const subInfo = subsForStaff[String(pNum)];
+                        const subId = typeof subInfo === 'object' ? subInfo?.subStaffId : subInfo;
+                        const subObj = adminData.staff.find(s => s.id === subId);
+
+                        const row = document.createElement('div');
+                        row.className = 'period-row';
+                        row.style.marginTop = '6px';
+                        row.innerHTML = `
+                            <div class="dot" style="background:var(--accent-red);"></div>
+                            <div class="pnum">P${pNum}</div>
+                            <div class="psubject">${e.subjectName || 'Class'} <span class="pclass">(${e.groupKey || ''})</span></div>
+                            <div style="text-align: right; flex-shrink:0; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                                ${subId
+                                ? (subId.startsWith('STUDY_HALL_')
+                                    ? `<div><span style="color:#a855f7; font-size:0.8rem; font-weight:bold; background:rgba(168,85,247,0.1); padding:2px 6px; border-radius:4px;">📚 ${subId.replace('STUDY_HALL_', '')}</span>
+                                         <button onclick="assignSub('${absentId}', ${pNum}, null, null, null)" style="background:none; border:none; color:var(--text-muted); cursor:pointer; margin-left:4px; font-size:1.1rem; padding:0 4px;">&times;</button></div>`
+                                    : (subId.startsWith('COMBINE_') || (typeof subInfo === 'object' && subInfo.isCombined))
+                                        ? `<div><span style="color:#eab308; font-size:0.8rem; font-weight:bold; background:rgba(234,179,8,0.1); padding:2px 6px; border-radius:4px;">👩‍🏫 Comb. (${subObj ? subObj.name : subId.replace('COMBINE_', '')})</span>
+                                         <button onclick="assignSub('${absentId}', ${pNum}, null, null, null)" style="background:none; border:none; color:var(--text-muted); cursor:pointer; margin-left:4px; font-size:1.1rem; padding:0 4px;">&times;</button></div>`
+                                        : subObj
+                                            ? `<div><span style="color:var(--accent-green); font-size:0.8rem; font-weight:bold;">✅ ${subObj.name}</span>
+                                       <button onclick="notifySub('${absentId}', '${subObj.id}', ${pNum}, '${e.subjectName || 'Class'}', '${e.groupKey || ''}')" style="background:var(--bg-active); border:1px solid var(--border); color:var(--text-active); cursor:pointer; margin-left:8px; font-size:0.75rem; padding:4px 8px; border-radius:4px; font-weight:bold;">🔔 Notify</button>
+                                       <button onclick="assignSub('${absentId}', ${pNum}, null, null, null)" style="background:none; border:none; color:var(--text-muted); cursor:pointer; margin-left:4px; font-size:1.1rem; padding:0 4px;">&times;</button></div>`
+                                            : `<div><span style="color:var(--text-muted); font-size:0.8rem;">Assigned: ${subId}</span> <button onclick="assignSub('${absentId}', ${pNum}, null, null, null)" style="background:none; border:none; color:var(--text-muted); cursor:pointer; margin-left:4px; font-size:1.1rem; padding:0 4px;">&times;</button></div>`
+                                )
+                                : `<div><button onclick="showSubDialog('${absentId}', ${pNum}, '${todayName}', '${e.subjectName || ''}', '${e.groupKey || ''}')"
+                                            style="background:var(--bg-active); color:var(--text-active); border:1px solid var(--border); padding:6px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:0.75rem;">Find Cover</button></div>`
+                            }
+                            </div>
+                        `;
+                        block.appendChild(row);
+                    });
+                }
+                list.appendChild(block);
+            });
+        }
+
+        // ─── ALL STAFF TIMETABLE VIEW ────────────────────────────────────────
+        function renderAllStaffTimetables() {
+            const container = document.getElementById('admin-all-staff-list');
+            const searchInput = document.getElementById('all-staff-search');
+            const deptFilter = document.getElementById('all-staff-dept-filter');
+            if (!container || !adminData) return;
+
+            // Populate depts if empty
+            if (deptFilter && deptFilter.options.length <= 1) {
+                const depts = [...new Set(adminData.staff.map(s => s.dept).filter(Boolean))].sort();
+                depts.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d; opt.textContent = d;
+                    deptFilter.appendChild(opt);
+                });
+            }
+
+            const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
+            const selectedDept = deptFilter ? deptFilter.value : '';
+
+            container.innerHTML = '';
+
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayName = dayNames[new Date().getDay()];
+            const todayCode = normalizeDay(todayName);
+            const todayStr = new Date().toISOString().split('T')[0];
+            const dailyAbs = adminData.absences[todayStr] || [];
+
+            if (!adminData.staff || adminData.staff.length === 0) {
+                container.innerHTML = '<div class="no-schedule">No staff loaded yet.</div>';
+                return;
+            }
+
+            adminData.staff.forEach(s => {
+                if (!visibleStaffIds.has(s.id)) return;
+                const nameMatch = s.name.toLowerCase().includes(searchVal);
+                const deptMatch = !selectedDept || (s.dept === selectedDept || s.department === selectedDept);
+                if (!nameMatch || !deptMatch) return;
+
+                const isAbsent = dailyAbs.includes(s.id);
+                const overrides = adminData.classOverrides?.[todayStr] || {};
+                const subs = adminData.subs?.[todayStr] || {};
+                const todayEntries = getEffectiveStaffSchedule(s.id, adminData.staffSchedule[s.id], overrides, subs, todayStr);
+
+                const card = document.createElement('div');
+                card.style.cssText = 'background:var(--bg-soft); border:1px solid var(--border-subtle); border-radius:10px; padding:10px; margin-bottom:8px;';
+
+                const statusBadge = isAbsent
+                    ? `<span style="background:#ef4444; color:#fff; border-radius:4px; padding:2px 6px; font-size:0.7rem; margin-left:6px;">ABSENT</span>`
+                    : `<span style="background:#22c55e; color:#000; border-radius:4px; padding:2px 6px; font-size:0.7rem; margin-left:6px;">Present</span>`;
+
+                card.innerHTML = `<div style="font-weight:600; margin-bottom:6px; font-size:0.88rem;">${s.name} ${statusBadge}</div>`;
+
+                if (todayEntries.length === 0) {
+                    card.innerHTML += `<div style="color:var(--text-muted); font-size:0.78rem;">No classes today (free all day)</div>`;
+                } else {
+                    const grid = document.createElement('div');
+                    grid.style.cssText = 'display:flex; flex-wrap:wrap; gap:4px;';
+                    todayEntries.forEach(e => {
+                        const chip = document.createElement('div');
+                        if (e.isStudyHall) {
+                            chip.style.cssText = 'background:rgba(234,179,8,0.15); border:1px solid rgba(234,179,8,0.4); border-radius:6px; padding:3px 7px; font-size:0.72rem; color: #facc15;';
+                            chip.innerHTML = `<b>P${e.period}</b>: ${e.subjectName} <span style="color:var(--text-muted);">(${e.groupKey || ''})</span>`;
+                        } else if (e.isCombined) {
+                            chip.style.cssText = 'background:rgba(234,179,8,0.15); border:1px solid rgba(234,179,8,0.4); border-radius:6px; padding:3px 7px; font-size:0.72rem; color: #eab308;';
+                            chip.innerHTML = `<b>P${e.period}</b>: ${e.subjectName || 'Class'} (Combined) <span style="color:var(--text-muted);">(${e.groupKey || ''})</span>`;
+                        } else if (e.isShifted) {
+                            chip.style.cssText = 'background:rgba(168,85,247,0.15); border:1px solid rgba(168,85,247,0.4); border-radius:6px; padding:3px 7px; font-size:0.72rem; color: #e879f9;';
+                            chip.innerHTML = `<b>P${e.period}</b>: ${e.subjectName || 'Class'} (Shifted) <span style="color:var(--text-muted);">(${e.groupKey || ''})</span>`;
+                        } else {
+                            chip.style.cssText = 'background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:6px; padding:3px 7px; font-size:0.72rem;';
+                            chip.innerHTML = `<b>P${e.period}</b>: ${e.subjectName || 'Class'} <span style="color:var(--text-muted);">(${e.groupKey || ''})</span>`;
+                        }
+                        grid.appendChild(chip);
+                    });
+                    card.appendChild(grid);
+                }
+                container.appendChild(card);
+            });
+        }
+
+        function switchAdminTab(tab) {
+            const tabs = ['absences', 'all', 'studyhall', 'roles'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`admin-tab-${t}`);
+                const sec = document.getElementById(`admin-${t}-section`);
+                if (!btn || !sec) return;
+
+                if (t === tab) {
+                    btn.classList.add('active');
+                    sec.style.display = 'block';
+                } else {
+                    btn.classList.remove('active');
+                    sec.style.display = 'none';
+                }
+            });
+
+            if (tab === 'studyhall') renderStudyHallTab();
+            if (tab === 'roles') renderAdminRoles();
+        }
+
+
+
+        function renderStudyHallTab() {
+            const list = document.getElementById('admin-studyhall-list');
+            if (!list || !adminData) return;
+            list.innerHTML = '';
+
+            const todayCode = normalizeDay(new Date().toLocaleString('en-US', { weekday: 'short' }).toLowerCase());
+            const todayStr = new Date().toISOString().split('T')[0];
+            const dailyAbs = adminData.absences[todayStr] || [];
+
+            // 1. Group ALL periods by class for today
+            const classAllPeriods = {}; // groupKey -> [{period, staffId, isAbsent}]
+
+            for (const staffId in adminData.staffSchedule) {
+                const isAbsent = dailyAbs.includes(staffId);
+                const entries = adminData.staffSchedule[staffId] || [];
+                for (const e of entries) {
+                    if (e.day && normalizeDay(e.day) === todayCode && e.groupKey) {
+                        const gk = e.groupKey.trim();
+                        if (!classAllPeriods[gk]) classAllPeriods[gk] = [];
+                        classAllPeriods[gk].push({ period: e.period, staffId, isAbsent });
+                    }
+                }
+            }
+
+            // 2. Filter classes with >= 3 absent periods
+            const qualifies = [];
+            for (const [gk, periods] of Object.entries(classAllPeriods)) {
+                const absentList = periods.filter(p => p.isAbsent);
+                if (absentList.length >= 3) {
+                    qualifies.push({ 
+                        gk, 
+                        allPeriods: periods.sort((a,b) => a.period - b.period), 
+                        absentCount: absentList.length 
+                    });
+                }
+            }
+            qualifies.sort((a, b) => b.absentCount - a.absentCount);
+
+            if (qualifies.length === 0) {
+                list.innerHTML = '<div class="no-schedule">No classes have 3 or more absent periods today.</div>';
+                return;
+            }
+
+            // 3. Render UI for each qualifying class
+            qualifies.forEach(({gk, allPeriods, absentCount}) => {
+                const card = document.createElement('div');
+                card.id = `sh-card-${gk}`;
+                card.style.cssText = 'background:var(--bg-soft); border:1px solid var(--border-subtle); border-radius:10px; padding:16px; margin-bottom:12px; display:flex; flex-direction:column; gap:12px;';
+                
+                const renderCardContent = (arrangement = 'bottom') => {
+                    const shCount = absentCount;
+                    const shPeriods = [];
+                    allPeriods.forEach((p, idx) => {
+                        const isSh = arrangement === 'top' ? (idx >= allPeriods.length - shCount) : (idx < shCount);
+                        if (isSh) shPeriods.push(p.period);
+                    });
+
+                    let selectOptions = '<option value="">-- Select Free Staff --</option>';
+                    adminData.staff.forEach(s => {
+                        if (dailyAbs.includes(s.id)) return;
+                        selectOptions += `<option value="${s.id}">${s.name}</option>`;
+                    });
+
+                    // Build Study Hall Periods HTML outside the template literal to avoid escaping syntax errors
+                    let shPeriodsHTML = '';
+                    shPeriods.forEach(pNum => {
+                        let staffMenuHTML = `<div class="custom-dropdown-item selected" data-value="" onclick="selectCustomDropdown('sh-staff-dd-${gk}-${pNum}', '', '-- Select Free Staff --')">-- Select Free Staff --</div>`;
+                        adminData.staff.forEach(s => {
+                            if (dailyAbs.includes(s.id)) return;
+                            const safeName = s.name.replace(/'/g, "\\'");
+                            staffMenuHTML += `<div class="custom-dropdown-item" data-value="${s.id}" onclick="selectCustomDropdown('sh-staff-dd-${gk}-${pNum}', '${s.id}', '${safeName}')">${s.name}</div>`;
+                        });
+                        
+                        shPeriodsHTML += `
+                            <div>
+                                <label style="font-size:0.75rem; color:var(--text-soft);">Study Hall Period <b>${pNum}</b></label>
+                                <div class="custom-dropdown" id="sh-staff-dd-${gk}-${pNum}" onclick="toggleCustomDropdown('sh-staff-dd-${gk}-${pNum}')" style="width:100%; margin-top:2px;">
+                                    <div class="custom-dropdown-selected" style="font-size:0.8rem; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--bg-card); color:var(--text);">-- Select Free Staff --</div>
+                                    <div class="custom-dropdown-menu" style="max-height:180px; overflow-y:auto;">
+                                        ${staffMenuHTML}
+                                    </div>
+                                </div>
+                                <select class="sh-staff-selector-${gk}" data-period="${pNum}" style="display:none;">
+                                    ${selectOptions}
+                                </select>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <b style="font-size:1.1rem;">Class: ${gk}</b>
+                            <span style="background:rgba(239,68,68,0.15); color:var(--danger); padding:4px 8px; border-radius:6px; font-weight:bold; font-size:0.8rem;">
+                                ${absentCount} Absent Periods
+                            </span>
+                        </div>
+
+                        <div>
+                            <label style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px; display:block;">Study Hall Arrangement</label>
+                            <div class="custom-dropdown" id="sh-arrange-dd-${gk}" onclick="toggleCustomDropdown('sh-arrange-dd-${gk}')" style="width:100%;">
+                                <div class="custom-dropdown-selected" style="padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); font-size:0.85rem;">
+                                    ${arrangement === 'bottom' ? 'Continuous Study Hall at START (Present staff moves to end)' : 'Continuous Study Hall at END (Present staff moves to start)'}
+                                </div>
+                                <div class="custom-dropdown-menu">
+                                    <div class="custom-dropdown-item ${arrangement === 'bottom' ? 'selected' : ''}" data-value="bottom" onclick="selectCustomDropdown('sh-arrange-dd-${gk}', 'bottom', 'Continuous Study Hall at START (Present staff moves to end)', () => document.getElementById('sh-arrangement-${gk}').dispatchEvent(new Event('change')))">Continuous Study Hall at START (Present staff moves to end)</div>
+                                    <div class="custom-dropdown-item ${arrangement === 'top' ? 'selected' : ''}" data-value="top" onclick="selectCustomDropdown('sh-arrange-dd-${gk}', 'top', 'Continuous Study Hall at END (Present staff moves to start)', () => document.getElementById('sh-arrangement-${gk}').dispatchEvent(new Event('change')))">Continuous Study Hall at END (Present staff moves to start)</div>
+                                </div>
+                            </div>
+                            <select id="sh-arrangement-${gk}" style="display:none;">
+                                <option value="bottom" ${arrangement === 'bottom' ? 'selected' : ''}>Continuous Study Hall at START (Present staff moves to end)</option>
+                                <option value="top" ${arrangement === 'top' ? 'selected' : ''}>Continuous Study Hall at END (Present staff moves to start)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px; display:block;">Study Hall Name (e.g. Lab, Library, PET)</label>
+                            <input type="text" id="sh-name-${gk}" placeholder="Study Hall" 
+                                   style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); font-size:0.9rem;" />
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:rgba(255,255,255,0.03); padding:10px; border-radius:8px;">
+                            ${shPeriodsHTML}
+                        </div>
+
+                        <button id="sh-btn-${gk}" style="background:var(--accent); color:#000; font-weight:bold; border:none; border-radius:8px; padding:10px; font-size:0.9rem; cursor:pointer;">
+                            Collapse Timetable & Assign
+                        </button>
+                    `;
+
+                    // Handle arrangement change
+                    document.getElementById(`sh-arrangement-${gk}`).onchange = (e) => {
+                        renderCardContent(e.target.value);
+                    };
+
+                    // Handle action button
+                    document.getElementById(`sh-btn-${gk}`).onclick = async () => {
+                        const shName = document.getElementById(`sh-name-${gk}`).value.trim() || 'Study Hall';
+                        const arrangementVal = document.getElementById(`sh-arrangement-${gk}`).value;
+                        const staffMap = {};
+                        const selectors = card.querySelectorAll(`.sh-staff-selector-${gk}`);
+                        for (const sel of selectors) {
+                            const pNum = sel.getAttribute('data-period');
+                            if (!sel.value) { alert(`Please select staff for Period ${pNum}`); return; }
+                            staffMap[pNum] = sel.value;
+                        }
+
+                        if (!confirm(`Collapse ${gk} with Study Hall at ${arrangementVal === 'top' ? 'end' : 'start'}?`)) return;
+
+                        try {
+                            const res = await apiFetch('/api/admin/collapse-timetable', {
+                                method: 'POST',
+                                credentials: 'include',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    date: todayStr,
+                                    groupKey: gk,
+                                    studyHallStaffMap: staffMap,
+                                    studyHallName: shName,
+                                    arrangement: arrangementVal
+                                })
+                            });
+                            if (res.ok) { alert("Timetable collapsed!"); renderStudyHallTab(); loadAdminData(); }
+                            else { const err = await res.json(); alert("Error: " + err.error); }
+                        } catch (e) { alert("Network error."); }
+                    };
+                };
+
+                renderCardContent();
+                list.appendChild(card);
+            });
+        }
+
+        function renderAdminRoles() {
+            const container = document.getElementById('admin-roles-list');
+            if (!container || !adminData) return;
+            container.innerHTML = '';
+
+            if (!adminData.staff || adminData.staff.length === 0) {
+                container.innerHTML = '<div class="no-schedule">No staff loaded yet.</div>';
+                return;
+            }
+
+            adminData.staff.forEach(s => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background:var(--bg-soft); border:1px solid var(--border-subtle); border-radius:10px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;';
+
+                const isAdmin = s.role === 'admin';
+                const roleBadge = isAdmin
+                    ? `<span style="background:var(--bg-active); color:var(--text-active); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-size:0.75rem; margin-left:6px; font-weight:bold;">Admin</span>`
+                    : `<span style="background:var(--bg-card); border:1px solid var(--border); color:var(--text-muted); border-radius:4px; padding:2px 6px; font-size:0.75rem; margin-left:6px;">Staff</span>`;
+
+                const usernameInfo = s.username ? `<div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal; margin-top:2px;">User: ${s.username} | ID: ${s.id}</div>` : `<div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal; margin-top:2px;">ID: ${s.id}</div>`;
+
+                card.innerHTML = `<div style="font-weight:600; font-size:0.95rem;">${s.name} ${roleBadge}${usernameInfo}</div>`;
+
+                // Add Toggle Button
+                if (s.username !== 'admin') {
+                    const actionDiv = document.createElement('div');
+                    actionDiv.style.cssText = 'display:flex; align-items:center; gap:8px;';
+                    if (!isAdmin) {
+                        const deptSelect = document.createElement('select');
+                        deptSelect.id = `promote-dept-${s.id}`;
+                        deptSelect.style.cssText = 'background:#1e1e1e; border:1px solid var(--border); color:#ffffff; padding:5px; border-radius:4px; font-size:0.75rem;';
+                        deptSelect.innerHTML = '<option value="" style="background:#1e1e1e; color:#ffffff;">All Depts (Full Admin)</option>';
+                        const depts = new Set(adminData.staff.map(st => st.department).filter(Boolean));
+                        depts.forEach(d => deptSelect.innerHTML += `<option value="${d}" style="background:#1e1e1e; color:#ffffff;">${d}</option>`);
+                        actionDiv.appendChild(deptSelect);
+                    }
+
+                    const btn = document.createElement('button');
+                    btn.className = isAdmin ? 'btn-view' : 'btn-promote';
+                    btn.style.cssText = isAdmin
+                        ? 'background:var(--bg-card); color:var(--text); border:1px solid var(--border); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.8rem; transition: background 0.2s;'
+                        : 'background:var(--bg-active); color:var(--text-active); border:1px solid var(--border); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:bold; transition: opacity 0.2s;';
+                    btn.textContent = isAdmin ? 'Demote to Staff' : 'Promote to Admin';
+                    btn.onmouseover = () => btn.style.opacity = '0.8';
+                    btn.onmouseout = () => btn.style.opacity = '1';
+                    // We need the staffId specifically to update via API
+                    btn.onclick = () => {
+                        const dept = !isAdmin ? document.getElementById(`promote-dept-${s.id}`).value : null;
+                        toggleRole(s.id, isAdmin ? 'staff' : 'admin', dept);
+                    };
+                    actionDiv.appendChild(btn);
+                    card.appendChild(actionDiv);
+                } else {
+                    const lbl = document.createElement('div');
+                    lbl.style.cssText = 'color:var(--text-muted); font-size:0.8rem; font-style:italic; padding-right:10px;';
+                    lbl.textContent = 'Root Admin';
+                    card.appendChild(lbl);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        async function toggleRole(staffId, newRole) {
+            if (!confirm(`Are you sure you want to change this staff member's role to ${newRole.toUpperCase()}?`)) return;
+
+            try {
+                const res = await apiFetch('/api/admin/promote-staff', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ staffId: staffId, role: newRole })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    // update local adminData and re-render
+                    const staff = adminData.staff.find(s => s.id === staffId);
+                    if (staff) staff.role = newRole;
+                    renderAdminRoles();
+
+                    // Notification for success
+                    if ('Notification' in window && Notification.permission === 'granted') {
+                        new Notification("Role Updated", { body: `Staff member role updated to ${newRole.toUpperCase()}`, icon: '/favicon.ico' });
+                    } else {
+                        alert(`Staff member successfully updated to ${newRole.toUpperCase()}`);
+                    }
+                } else {
+                    alert(data.error || 'Failed to update role');
+                }
+            } catch (e) {
+                console.error("Error toggling role", e);
+                alert("Server error while toggling role.");
+            }
+        }
+
+        let subModalState = {
+            freeStaff: [],
+            absentId: null,
+            pNum: null,
+            subjectName: null,
+            groupKey: null,
+            activeTab: 'same' // 'same' or 'other'
+        };
+
+        function showSubDialog(absentId, pNum, todayName, subjectName, groupKey) {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const freeStaff = [];
+
+            adminData.staff.forEach(s => {
+                if (s.id === absentId) return;
+                if (!visibleStaffIds.has(s.id)) return;
+                if ((adminData.absences[todayStr] || []).includes(s.id)) return;
+
+                // ✅ CORRECT: check array for this period on today
+                const hasClass = (adminData.staffSchedule[s.id] || [])
+                    .some(e => e.day && e.day.toLowerCase() === todayName.toLowerCase() && e.period === pNum);
+
+                // Check if already subbing for someone else this period
+                let isSubbing = false;
+                const allDailySubs = adminData.subs[todayStr] || {};
+                Object.values(allDailySubs).forEach(subBlocks => {
+                    const subInfo = subBlocks[String(pNum)];
+                    const subId = typeof subInfo === 'object' ? subInfo?.subStaffId : subInfo;
+                    if (subId === s.id) isSubbing = true;
+                });
+
+                if (!hasClass && !isSubbing) freeStaff.push(s);
+            });
+
+            if (freeStaff.length === 0) {
+                alert('No free staff available for this period!');
+                return;
+            }
+
+            subModalState = { freeStaff, absentId, pNum, subjectName, groupKey, activeTab: 'same' };
+
+            // Determine Class Department
+            let classDept = null;
+            const depts = new Set(adminData.staff.map(s => s.department).filter(Boolean));
+            if (groupKey) {
+                depts.forEach(d => { if (groupKey.toLowerCase().includes(d.toLowerCase())) classDept = d; });
+            }
+            if (!classDept) {
+                const ast = adminData.staff.find(s => s.id === absentId);
+                if (ast) classDept = ast.department;
+            }
+
+            // Count absences in that department
+            const todayStr2 = new Date().toISOString().split('T')[0];
+            const absents = adminData.absences[todayStr2] || [];
+            let deptAbsenceCount = 0;
+            if (classDept) {
+                absents.forEach(id => {
+                    const st = adminData.staff.find(s => s.id === id);
+                    if (st && st.department === classDept) {
+                        deptAbsenceCount++;
+                    } else {
+                        const teaches = (adminData.staffSchedule[id] || []).some(e => e.groupKey && e.groupKey.toLowerCase().includes(classDept.toLowerCase()));
+                        if (teaches) deptAbsenceCount++;
+                    }
+                });
+            }
+
+            subModalState.classDept = classDept;
+            subModalState.deptAbsenceCount = deptAbsenceCount;
+
+            // Setup modal metadata
+            const title = document.getElementById('sub-modal-title');
+            title.textContent = `Assign Cover for Period ${pNum}`;
+
+            // Populate department dropdown
+            const deptSelect = document.getElementById('sub-dept-filter');
+            deptSelect.innerHTML = '<option value="">All Depts</option>';
+            depts.forEach(d => {
+                deptSelect.innerHTML += `<option value="${d}">${d}</option>`;
+            });
+
+            // Reset search and UI state
+            document.getElementById('sub-search-input').value = '';
+            document.getElementById('sub-reason-input').value = '';
+            switchSubTab('same'); // This will also call renderSubModalList
+
+            document.getElementById('sub-modal').style.display = 'flex';
+        }
+
+        function switchSubTab(tab) {
+            subModalState.activeTab = tab;
+            const btnSame = document.getElementById('sub-tab-same');
+            const btnOther = document.getElementById('sub-tab-other');
+
+            if (tab === 'same') {
+                btnSame.style.background = 'var(--accent)'; btnSame.style.color = '#000';
+                btnOther.style.background = 'transparent'; btnOther.style.color = 'var(--text-muted)';
+            } else {
+                btnOther.style.background = 'var(--accent)'; btnOther.style.color = '#000';
+                btnSame.style.background = 'transparent'; btnSame.style.color = 'var(--text-muted)';
+            }
+
+            renderSubModalList();
+        }
+
+        function renderSubModalList() {
+            const list = document.getElementById('sub-modal-list');
+            list.innerHTML = '';
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const searchQ = document.getElementById('sub-search-input').value.toLowerCase();
+            const deptFilter = document.getElementById('sub-dept-filter').value;
+            const { freeStaff, groupKey, activeTab, absentId, pNum, subjectName } = subModalState;
+
+            // Note: The UI for Study Hall, Combine Classes, and Adjust Timetable
+            // has been moved inline to the renderAdminAbsences view!
+
+            let filtered = freeStaff.filter(s => {
+                // Search filter
+                if (searchQ && !s.name.toLowerCase().includes(searchQ)) return false;
+
+                // Department filter
+                if (deptFilter && s.department !== deptFilter) return false;
+
+                // Tab filter
+                if (activeTab === 'same') {
+                    // Check if they teach the same group (class code) anywhere
+                    const teachedGroups = (adminData.staffSchedule[s.id] || []).map(e => e.groupKey);
+                    if (!teachedGroups.includes(groupKey)) return false;
+                }
+
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                let adjustHtml = '<div style="color:var(--text-muted); text-align:center; padding:20px 10px 10px;">No free staff match the criteria.</div>';
+
+                // --- ADJUST TIMETABLE LOGIC ---
+                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const todayName = dayNames[new Date().getDay()];
+                const todayCode = normalizeDay(todayName);
+                const dailyAbs = adminData.absences[todayStr] || [];
+
+                const swapOptions = [];
+
+                adminData.staff.forEach(s => {
+                    if (s.id === absentId || dailyAbs.includes(s.id)) return;
+
+                    const sched = adminData.staffSchedule[s.id] || [];
+
+                    // Does this staff teach the exact same class today at a DIFFERENT period?
+                    const teachesClassToday = sched.filter(e => e.day && normalizeDay(e.day) === todayCode && e.groupKey === groupKey);
+
+                    if (teachesClassToday.length > 0) {
+                        // Check if they are FREE during pNum
+                        const isBusyNow = sched.some(e => e.day && normalizeDay(e.day) === todayCode && e.period === pNum);
+
+                        // Check if they are subbing during pNum
+                        let isSubbingNow = false;
+                        const allDailySubs = adminData.subs[todayStr] || {};
+                        Object.values(allDailySubs).forEach(subBlocks => {
+                            const subInfo = subBlocks[String(pNum)];
+                            const subId = typeof subInfo === 'object' ? subInfo?.subStaffId : subInfo;
+                            if (subId === s.id) isSubbingNow = true;
+                        });
+
+                        if (!isBusyNow && !isSubbingNow) {
+                            teachesClassToday.forEach(c => {
+                                swapOptions.push({
+                                    staff: s,
+                                    originalPeriod: c.period,
+                                    subject: c.subjectName
+                                });
+                            });
+                        }
+                    }
+                });
+
+                if (swapOptions.length > 0) {
+                    adjustHtml += '<div style="margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">';
+                    adjustHtml += '<div style="font-weight:bold; color:#ef4444; margin-bottom:8px; font-size:0.85rem;">🔄 Adjust Timetable (Swap Periods)</div>';
+                    adjustHtml += '<p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">These staff teach the same class later/earlier today and are free right now. You can swap their period with this empty one.</p>';
+                    list.innerHTML = adjustHtml;
+
+                    swapOptions.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.style.cssText = 'background:rgba(239, 68, 68, 0.1); border:1px solid rgba(239, 68, 68, 0.3); border-radius:8px; padding:10px; margin-bottom:8px; width:100%; color:var(--text); text-align:left; cursor:pointer; display:flex; align-items:center; gap:10px; transition:background 0.2s;';
+                        btn.onmouseover = () => btn.style.background = 'rgba(239, 68, 68, 0.2)';
+                        btn.onmouseout = () => btn.style.background = 'rgba(239, 68, 68, 0.1)';
+
+                        btn.innerHTML = `<span style="font-size:1.2rem;">🔄</span> <div style="flex:1;"><div style="font-weight:bold; font-size:0.9rem; color:#ef4444;">Swap with ${opt.staff.name}</div><div style="font-size:0.75rem; color:var(--text-soft);">They move from P${opt.originalPeriod} to P${pNum}. You must find a sub for P${opt.originalPeriod} instead.</div></div>`;
+
+                        btn.onclick = async () => {
+                            if (!confirm(`Swap periods? ${opt.staff.name} will teach P${pNum} instead of P${opt.originalPeriod}.`)) return;
+                            document.getElementById('sub-modal').style.display = 'none';
+
+                            try {
+                                const res = await apiFetch('/api/admin/adjust-timetable', {
+                                    method: 'POST',
+                                    credentials: 'include',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                        date: todayStr,
+                                        groupKey: groupKey,
+                                        absentStaffId: absentId,
+                                        absentPeriod: pNum,
+                                        adjustStaffId: opt.staff.id,
+                                        adjustOriginalPeriod: opt.originalPeriod
+                                    })
+                                });
+                                const data = await res.json();
+                                if (data.success) {
+                                    alert('Timetable adjusted successfully!');
+                                    loadAdminData();
+                                } else {
+                                    alert(data.error || 'Failed to adjust timetable.');
+                                }
+                            } catch (e) {
+                                console.error(e);
+                                alert('Error communicating with server.');
+                            }
+                        };
+                        list.appendChild(btn);
+                    });
+                } else {
+                    list.innerHTML = adjustHtml;
+                }
+                return;
+            }
+
+            filtered.forEach(s => {
+                const btn = document.createElement('button');
+                btn.style.cssText = 'background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:12px; color:var(--text); text-align:left; cursor:pointer; display:flex; align-items:center; gap:10px; transition:background 0.2s;';
+                btn.onmouseover = () => btn.style.background = 'rgba(56, 189, 248, 0.1)';
+                btn.onmouseout = () => btn.style.background = 'var(--bg-soft)';
+
+                const deptBadge = s.department ? `<span style="background:var(--bg-card); border:1px solid var(--border); padding:2px 6px; border-radius:4px; font-size:0.65rem; color:var(--accent); margin-left:6px;">${s.department}</span>` : '';
+
+                btn.innerHTML = `<span style="font-size:1.2rem;">👤</span> <div style="flex:1;"><div style="font-weight:bold; font-size:0.95rem; display:flex; align-items:center;">${s.name} ${deptBadge}</div><div style="font-size:0.75rem; color:var(--text-muted);">ID: ${s.id}</div></div>`;
+
+                btn.onclick = () => {
+                    document.getElementById('sub-modal').style.display = 'none';
+                    assignSub(absentId, pNum, s.id, subjectName, groupKey);
+                };
+                list.appendChild(btn);
+            });
+        }
+
+        async function assignSub(absentId, pNum, subId, subjectName, groupKey) {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const reason = document.getElementById('sub-reason-input').value.trim();
+            const payload = {
+                date: todayStr,
+                absentStaffId: absentId,
+                period: pNum,
+                subStaffId: subId,
+                reason: reason
+            };
+            if (subId) payload.subInfo = { subStaffId: subId, subjectName, groupKey, reason: reason };
+
+            await apiFetch('/api/admin/assign-sub', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            await loadAdminData();
+        }
+
+        window.highlightPeriod = function (periodLabel) {
+            // Close admin dash if open
+            if (document.getElementById('admin-dashboard').style.display === 'block') {
+                toggleAdminView();
+            }
+            // Ensure weekly view is closed
+            if (weeklyVisible) {
+                const btn = document.getElementById('btn-weekly');
+                if (btn && btn.className.includes('active')) btn.click();
+            }
+
+            // Let UI render then scroll
+            setTimeout(() => {
+                const rows = document.querySelectorAll('#schedule-list .period-row');
+                let foundRow = null;
+                for (let row of rows) {
+                    const pnumDiv = row.querySelector('.pnum');
+                    if (pnumDiv && (pnumDiv.textContent.trim() === String(periodLabel) || pnumDiv.textContent.trim() === 'P' + periodLabel)) {
+                        foundRow = row;
+                        break;
+                    }
+                }
+
+                if (foundRow) {
+                    foundRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    foundRow.classList.add('highlight-pulse');
+                    
+                    // Force a few more blinks
+                    let count = 0;
+                    const interval = setInterval(() => {
+                        foundRow.style.opacity = (count % 2 === 0) ? '0.3' : '1';
+                        count++;
+                        if (count > 6) {
+                            clearInterval(interval);
+                            foundRow.style.opacity = '1';
+                            setTimeout(() => foundRow.classList.remove('highlight-pulse'), 1000);
+                        }
+                    }, 300);
+                }
+            }, 300);
+        };
+
+        // ─── ANDROID INTERFACE ───
+        // Function called by the Android app when a notification is clicked
+        window.onNotificationClick = function(period) {
+            console.log("Notification clicked for period:", period);
+            if (period) {
+                window.highlightPeriod(String(period));
+            }
+        };
+
+        // Deep link check on load (if URL has ?highlight=P1)
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hl = urlParams.get('highlight');
+            if (hl) {
+                setTimeout(() => window.highlightPeriod(hl), 1500);
+            }
+        });
+
+        // ─── AUTO-CHECK SESSION ─────────────────────────────────────────────
+        (async function checkSession() {
+            try {
+                const res = await apiFetch('/api/status', { credentials: 'include' });
+                const data = await res.json();
+                if (data.authenticated && (data.role === 'staff' || data.role === 'admin')) {
+                    myStaffId = data.staffId;
+                    myAdminDept = data.adminDept || null;
+                    if (data.role === 'admin') {
+                        document.getElementById('btn-admin-view').style.display = 'flex';
+                    }
+                    await loadPortal();
+                    // Poll server for live timetable changes (subs)
+                    setInterval(loadPortal, 60000);
+                }
+            } catch (e) {
+                // We're offline or session check failed. 
+                // Do we have cached data? If so, load the offline portal right away.
+                if (localStorage.getItem('my_timetable_state')) {
+                    // But we still need staff id, hope we can get it from cache or we just loadPortal
+                    loadPortal();
+                }
+            }
+        })();
+
+        // --- Offline Cache Setup ---
+        window.addEventListener('load', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered', reg.scope))
+                    .catch(e => console.error('Service Worker sync missing', e));
+            }
+        });
+    </script>
+</body>
+
+</html>
